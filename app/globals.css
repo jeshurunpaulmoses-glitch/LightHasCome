@@ -39,7 +39,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, sans-serif;
 }
 
 :focus-visible {
@@ -124,16 +124,17 @@ body {
 .chapter h2,
 .chapter h3 {
   color: var(--gold);
-  font-family: Georgia, serif;
+  font-family: var(--font-headings), Georgia, serif;
+  font-weight: 600;
   line-height: 1.1;
 }
 
 .chapter h1 {
-  font-size: clamp(2.75rem, 8vw, 6rem);
+  font-size: clamp(2.25rem, 7vw, 6rem);
 }
 
 .chapter h2 {
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.75rem, 4.5vw, 4rem);
 }
 
 .chapter h3 {
@@ -142,7 +143,7 @@ body {
 
 .chapter p {
   max-width: 42ch;
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 2vw, 1.125rem);
 }
 
 .star {
@@ -157,7 +158,7 @@ body {
 }
 
 .hero {
-  min-height: 70svh;
+  min-height: 100svh;
 }
 
 .chapter-link {
@@ -184,14 +185,6 @@ body {
 .gospel-story li {
   padding: 1.25rem;
   border: 1px solid var(--deep-blue);
-}
-
-.gospel-story li::marker {
-  color: var(--gold);
-}
-
-.gospel-story h3 {
-  display: inline;
 }
 
 .gospel-story p {
@@ -346,7 +339,7 @@ body {
 }
 
 .candle-panel h2 {
-  font: 600 clamp(1rem, 3vw, 1.4rem) Arial, sans-serif;
+  font: 600 clamp(1rem, 3vw, 1.4rem) var(--font-body), Arial, sans-serif;
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
@@ -491,4 +484,89 @@ body {
   .candle-scene::before {
     transition: none;
   }
+}
+
+:lang(ta) {
+  font-family: var(--font-tamil), sans-serif;
+}
+
+.chapter {
+  position: relative;
+}
+
+.legacy-anchor {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.chapter-menu {
+  position: relative;
+  z-index: 2;
+}
+
+.chapter-menu summary {
+  min-height: 44px;
+  padding: 0.65rem 0.5rem;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.chapter-menu .section-nav {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  display: grid;
+  min-width: 12rem;
+  padding: 0.5rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.5rem;
+  background: var(--midnight);
+}
+
+.site-header {
+  padding-block: 0.25rem;
+}
+
+.school-identity {
+  padding: 0.65rem 1rem;
+  border-radius: 0.3rem;
+  background: var(--ivory);
+  color: var(--school-charcoal);
+  text-align: center;
+}
+
+.hero-controls {
+  display: flex;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+
+.chapter cite {
+  font: 500 clamp(1.25rem, 3vw, 1.5rem) / 1.2 var(--font-headings), Georgia, serif;
+  color: var(--gold);
+}
+
+.chapter-link {
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.story-art {
+  justify-self: center;
+  margin-block-end: 0.65rem;
+}
+
+.story-manger {
+  width: 3rem;
+  height: 2.65rem;
+  background: var(--gold);
+  clip-path: polygon(0 20%, 100% 20%, 69% 53%, 88% 100%, 73% 100%, 50% 68%, 27% 100%, 12% 100%, 31% 53%);
+}
+
+.story-tomb {
+  width: 3.5rem;
+  height: 2.65rem;
+  border: 0.35rem solid var(--gold);
+  border-bottom: 0;
+  border-radius: 60% 60% 0 0;
+  background: var(--midnight);
 }

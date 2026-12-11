@@ -1,26 +1,223 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* School brand colours */
+  --school-teal: #00ADAE;
+  --school-red: #EE3239;
+  --school-orange: #F68633;
+  --school-white: #FEFEFE;
+  --school-charcoal: #373536;
+  --school-teal-dark: #007A7B;
+
+  /* Cinematic colour palette */
+  --midnight: #081322;
+  --deep-blue: #192D46;
+  --gold: #D4AF67;
+  --ivory: #FFF5E5;
+  --evergreen: #244638;
+  --burgundy: #762F39;
+
+  --background: var(--midnight);
+  --foreground: var(--ivory);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--school-orange);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0.5rem auto auto 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--school-white);
+  color: var(--midnight);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem max(1rem, calc((100% - 72rem) / 2));
+}
+
+.site-header {
+  border-block-end: 1px solid var(--deep-blue);
+}
+
+.school-name {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+}
+
+.site-header a,
+.site-footer a,
+.chapter-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.section-nav a,
+.site-footer a {
+  padding-inline: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.chapter {
+  display: grid;
+  place-items: center;
+  padding: clamp(3.5rem, 10vw, 8rem) 1rem;
+  text-align: center;
+}
+
+.chapter-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(100%, 55rem);
+}
+
+.chapter h1,
+.chapter h2,
+.chapter h3 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  line-height: 1.1;
+}
+
+.chapter h1 {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+}
+
+.chapter h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.chapter h3 {
+  font-size: 1.5rem;
+}
+
+.chapter p {
+  max-width: 42ch;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.star {
+  color: var(--gold);
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 1;
+}
+
+.hero,
+.finale {
+  background: radial-gradient(ellipse at bottom, var(--deep-blue), var(--midnight) 75%);
+}
+
+.hero {
+  min-height: 70svh;
+}
+
+.chapter-link {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+}
+
+.chapter-link:hover {
+  background: var(--gold);
+  color: var(--midnight);
+}
+
+.gospel-story {
+  display: grid;
+  width: 100%;
+  gap: 0.75rem;
+  padding: 0;
+  list-style-position: inside;
+  list-style-type: decimal;
+}
+
+.gospel-story li {
+  padding: 1.25rem;
+  border: 1px solid var(--deep-blue);
+}
+
+.gospel-story li::marker {
+  color: var(--gold);
+}
+
+.gospel-story h3 {
+  display: inline;
+}
+
+.gospel-story p {
+  margin: 0.5rem auto 0;
+}
+
+.chapter-light {
+  background: var(--ivory);
+  color: var(--school-charcoal);
+}
+
+.chapter-light h2 {
+  color: var(--school-teal-dark);
+}
+
+.gallery {
+  border-block-start: 1px solid var(--school-teal-dark);
+}
+
+.site-footer {
+  background: var(--school-charcoal);
+  color: var(--school-white);
+}
+
+@media (min-width: 48rem) {
+  .gospel-story {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

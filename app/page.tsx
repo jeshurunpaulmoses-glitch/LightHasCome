@@ -15,7 +15,7 @@ export default function Home() {
       <OpeningIntro />
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
-        <a className="school-name" href="#intro">Anita Methodist School</a>
+        <a className="school-name" href="#home">Anita Methodist School</a>
         <nav aria-label="Christmas microsite">
           <details className="chapter-menu">
             <summary>Explore</summary>
@@ -29,16 +29,9 @@ export default function Home() {
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <section id="intro" className="chapter intro" aria-labelledby="intro-heading" tabIndex={-1}>
-          <div className="chapter-inner">
-            <div className="star" aria-hidden="true">✦</div>
-            <h2 id="intro-heading">A world waiting for hope.</h2>
-            <a className="chapter-link" href="#home">Skip intro</a>
-          </div>
-        </section>
-
         <section id="home" className="chapter hero" aria-labelledby="hero-heading" tabIndex={-1}>
           <div className="chapter-inner">
+            <span id="intro" className="legacy-anchor" aria-hidden="true" />
             <span id="christmas" className="legacy-anchor" aria-hidden="true" />
             <p className="school-identity">Anita Methodist School</p>
             <figure className="hero-illustration" aria-hidden="true"><span className="star">✦</span></figure>
@@ -92,7 +85,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <p className="school-identity"><strong>Anita Methodist School</strong><br />Lead Kindly Light</p>
-        <a href="#intro">Back to the beginning</a>
+        <a href="#home">Back to the beginning</a>
       </footer>
     </>
   );

@@ -215,15 +215,6 @@ body {
   }
 }
 
-.intro {
-  min-height: min(70svh, 38rem);
-  background:
-    radial-gradient(circle at 20% 25%, #d4af675c 1px, transparent 2px),
-    radial-gradient(circle at 70% 28%, #d4af676b 1px, transparent 2px),
-    radial-gradient(circle at 82% 64%, #d4af6750 1px, transparent 2px),
-    radial-gradient(ellipse at 50% 35%, var(--deep-blue), var(--midnight) 65%);
-}
-
 .star {
   display: grid;
   place-items: center;

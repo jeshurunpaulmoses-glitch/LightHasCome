@@ -221,3 +221,274 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.intro {
+  min-height: min(70svh, 38rem);
+  background:
+    radial-gradient(circle at 20% 25%, #d4af675c 1px, transparent 2px),
+    radial-gradient(circle at 70% 28%, #d4af676b 1px, transparent 2px),
+    radial-gradient(circle at 82% 64%, #d4af6750 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 35%, var(--deep-blue), var(--midnight) 65%);
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d4af6738, #d4af670d 68%, transparent 70%);
+}
+
+.hero {
+  background: var(--deep-blue);
+}
+
+.hero-illustration {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: min(100%, 30rem);
+  min-height: 9rem;
+  overflow: hidden;
+}
+
+.hero-illustration::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  background: var(--midnight);
+  clip-path: polygon(0 100%, 24% 42%, 42% 75%, 67% 10%, 100% 100%);
+  content: "";
+}
+
+.hero-illustration .star {
+  align-self: start;
+}
+
+.good-news {
+  background: #314157;
+}
+
+.gospel-story {
+  list-style-type: none;
+}
+
+.gospel-story li {
+  display: grid;
+  place-content: center;
+  min-height: 9rem;
+  border: 1px solid #d4af6755;
+  border-radius: 0.5rem;
+  background: #08132242;
+}
+
+.gospel-story li:nth-child(2) {
+  background: #d4af6728;
+}
+
+.story-cross {
+  position: relative;
+  justify-self: center;
+  width: 0.28rem;
+  height: 2.65rem;
+  margin-block-end: 0.65rem;
+  background: var(--ivory);
+}
+
+.story-cross::after {
+  position: absolute;
+  inset: 26% auto auto 50%;
+  width: 1.5rem;
+  height: 0.28rem;
+  translate: -50% 0;
+  background: inherit;
+  content: "";
+}
+
+.greeting-garland {
+  display: flex;
+  width: min(80%, 19rem);
+}
+
+.greeting-garland i {
+  flex: 1;
+  height: 1.65rem;
+  border-block-end: 3px solid var(--evergreen);
+  border-radius: 50%;
+}
+
+.gallery-frames {
+  position: relative;
+  width: min(85%, 16rem);
+  height: 9rem;
+}
+
+.gallery-frames span {
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 1.15;
+  border: 0.45rem solid var(--school-white);
+  background: linear-gradient(145deg, #a5aa8c, #d8c9a7);
+  box-shadow: 0 0 0 1px #37353640;
+}
+
+.gallery-frames span:nth-child(1) { inset: 5% auto auto 6%; rotate: -9deg; }
+.gallery-frames span:nth-child(2) { inset: 11% 7% auto auto; rotate: 9deg; }
+.gallery-frames span:nth-child(3) { inset: auto auto 2% 28%; rotate: -4deg; }
+
+.candle-panel {
+  width: min(100%, 36rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #d4af674d;
+  border-radius: 1rem;
+  background: #0a1525;
+}
+
+.candle-panel h2 {
+  font: 600 clamp(1rem, 3vw, 1.4rem) Arial, sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.candle-scene {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: clamp(14rem, 45vw, 19rem);
+  padding-block-end: 1rem;
+  isolation: isolate;
+}
+
+.candle-scene::before {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 20% 28%, #d4af67 1px, transparent 2px),
+    radial-gradient(circle at 73% 18%, #d4af67 1px, transparent 2px),
+    radial-gradient(circle at 85% 46%, #d4af67 1px, transparent 2px),
+    radial-gradient(circle at 31% 72%, #d4af67 1px, transparent 2px),
+    radial-gradient(circle at 78% 79%, #d4af67 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 34%, #ffc86470, transparent 49%);
+  transition: opacity 350ms ease;
+  content: "";
+}
+
+.candle-scene::after {
+  position: absolute;
+  inset: auto auto 0.25rem;
+  z-index: -1;
+  width: 12rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #050b14;
+  content: "";
+}
+
+.candle {
+  position: relative;
+  width: 4.65rem;
+  height: 9rem;
+  border-radius: 50% 50% 0.35rem 0.35rem / 0.55rem 0.55rem 0.35rem 0.35rem;
+  background: linear-gradient(90deg, #a79b7f, #fff5db 40%, #cfc1a2);
+}
+
+.candle::before {
+  display: block;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff3d3;
+  content: "";
+}
+
+.candle-wick {
+  position: absolute;
+  inset: -0.55rem auto auto calc(50% - 0.11rem);
+  width: 0.22rem;
+  height: 1rem;
+  rotate: 8deg;
+  border-radius: 0.2rem;
+  background: #4f4033;
+}
+
+.candle-flame {
+  position: absolute;
+  inset: auto auto calc(100% + 0.6rem) 50%;
+  width: 1.8rem;
+  height: 3.65rem;
+  translate: -50% 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 80%, #fff5ce 0 21%, transparent 23%), #ffc15a;
+  clip-path: path("M 14 0 C 16 15 29 34 28 43 C 27 65 1 64 0 45 C -1 31 9 18 14 0 Z");
+}
+
+[data-lit="true"] .candle-flame,
+[data-lit="true"] .candle-scene::before {
+  opacity: 1;
+}
+
+.candle-message {
+  font-weight: 700;
+}
+
+.candle-panel .candle-caption,
+.candle-panel .candle-status {
+  margin: 0.4rem auto 0;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.candle-status:empty {
+  display: none;
+}
+
+.candle-primary {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--midnight);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-lit="true"] .candle-primary {
+  background: var(--gold);
+}
+
+.candle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.75rem;
+}
+
+.candle-actions button {
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.candle-manual-link {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.candle-manual-link input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candle-scene::before {
+    transition: none;
+  }
+}

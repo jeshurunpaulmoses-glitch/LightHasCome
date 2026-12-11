@@ -1,3 +1,5 @@
+import PassTheLight from "./pass-the-light";
+
 const sections = [
   { id: "christmas", label: "Christmas" },
   { id: "good-news", label: "Good News" },
@@ -32,6 +34,7 @@ export default function Home() {
 
         <section id="christmas" className="chapter hero" aria-labelledby="hero-heading" tabIndex={-1}>
           <div className="chapter-inner">
+            <div className="hero-illustration" aria-hidden="true"><span className="star">✦</span></div>
             <h1 id="hero-heading">The Light Has Come</h1>
             <p>Heaven came near. Hope was born.</p>
             <cite>John 1:5</cite>
@@ -39,12 +42,12 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="good-news" className="chapter" aria-labelledby="good-news-heading" tabIndex={-1}>
+        <section id="good-news" className="chapter good-news" aria-labelledby="good-news-heading" tabIndex={-1}>
           <div className="chapter-inner">
             <h2 id="good-news-heading">Good News</h2>
             <ol className="gospel-story">
               <li><h3>The Manger</h3><p>He came for us.</p></li>
-              <li><h3>The Cross</h3><p>He died for us.</p></li>
+              <li><span className="story-cross" aria-hidden="true" /><h3>The Cross</h3><p>He died for us.</p></li>
               <li><h3>The Empty Tomb</h3><p>He rose for us.</p></li>
             </ol>
             <p>Because He lives, we have hope.</p>
@@ -54,6 +57,7 @@ export default function Home() {
 
         <section id="greetings" className="chapter chapter-light" aria-labelledby="greetings-heading" tabIndex={-1}>
           <div className="chapter-inner">
+            <div className="greeting-garland" aria-hidden="true"><i /><i /><i /></div>
             <h2 id="greetings-heading">Christmas Greetings</h2>
             <p>Because He came, we celebrate.</p>
             <p>Merry Christmas from our school family to yours.</p>
@@ -62,16 +66,14 @@ export default function Home() {
 
         <section id="moments-of-joy" className="chapter chapter-light gallery" aria-labelledby="gallery-heading" tabIndex={-1}>
           <div className="chapter-inner">
+            <div className="gallery-frames" aria-hidden="true"><span /><span /><span /></div>
             <h2 id="gallery-heading">Moments of Joy</h2>
             <p>Celebrating His goodness together.</p>
           </div>
         </section>
 
         <section id="pass-the-light" className="chapter finale" aria-labelledby="finale-heading" tabIndex={-1}>
-          <div className="chapter-inner">
-            <h2 id="finale-heading">Pass the Light</h2>
-            <p>The light was never meant to stop with you.</p>
-          </div>
+          <PassTheLight />
         </section>
       </main>
 

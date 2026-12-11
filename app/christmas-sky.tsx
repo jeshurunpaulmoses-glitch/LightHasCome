@@ -1,13 +1,6 @@
 import type { CSSProperties } from "react";
 
-const messages = [
-  "Glory to God in the highest!",
-  "Joy to the World!",
-  "Peace on Earth!",
-  "Come, Let Us Adore Him!",
-  "Unto Us a Saviour Is Born!",
-  "For unto you is born this day a Saviour · Luke 2:11",
-];
+import type { SiteCopy } from "./site-copy";
 
 export function ChristmasSky() {
   return (
@@ -45,12 +38,13 @@ export function ChristmasSky() {
   );
 }
 
-export function ChristmasRibbon() {
+export function ChristmasRibbon({ copy }: { copy: SiteCopy }) {
+  const messages = [copy.ribbon1, copy.ribbon2, copy.ribbon3, copy.ribbon4, copy.ribbon5, copy.ribbon6];
   return (
-    <aside className="christmas-ribbon" aria-label="Christmas messages">
+    <aside className="christmas-ribbon" aria-label={copy.ribbonLabel}>
       <div className="ribbon-track">
-        <ul>{messages.map(message => <li key={message}>{message}</li>)}</ul>
-        <ul aria-hidden="true">{messages.map(message => <li key={message}>{message}</li>)}</ul>
+        <ul>{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
+        <ul aria-hidden="true">{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
       </div>
     </aside>
   );

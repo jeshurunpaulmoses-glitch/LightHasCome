@@ -2,15 +2,15 @@
 
 import { useRef, useState } from "react";
 
-const title = "The Light Has Come";
-const greeting = "Merry Christmas from Anita Methodist School. Heaven came near. Hope was born.";
+import type { SiteCopy } from "./site-copy";
 
 function greetingUrl() {
   return new URL("/", window.location.origin).href;
 }
 
-export default function PassTheLight() {
-  const [lit, setLit] = useState(false);
+export default function PassTheLight({ copy }: { copy: SiteCopy }) {
+  const [phase, setPhase] = useState<"unlit" | "lit" | "extinguished">("unlit");
+  const lit = phase === "lit";
   const [status, setStatus] = useState("");
   const [manualLink, setManualLink] = useState("");
   const primaryButton = useRef<HTMLButtonElement>(null);
@@ -20,10 +20,10 @@ export default function PassTheLight() {
     try {
       await navigator.clipboard.writeText(url);
       setManualLink("");
-      setStatus("Greeting link copied.");
+      setStatus(copy.copiedStatus);
     } catch {
       setManualLink(url);
-      setStatus("Select and copy the greeting link below.");
+      setStatus(copy.manualStatus);
     }
   }
 
@@ -31,7 +31,7 @@ export default function PassTheLight() {
     setStatus("");
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title, text: greeting, url: greetingUrl() });
+        await navigator.share({ title: copy.title, text: copy.sharedMessage, url: greetingUrl() });
         return;
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") return;
@@ -41,55 +41,56 @@ export default function PassTheLight() {
   }
 
   function resetCandle() {
-    setLit(false);
+    setPhase("extinguished");
     setStatus("");
     setManualLink("");
     primaryButton.current?.focus();
   }
 
   return (
-    <div className="chapter-inner candle-panel" data-lit={lit}>
-      <h2 id="finale-heading">Pass the Light</h2>
+    <div className="chapter-inner candle-panel" data-lit={lit} data-phase={phase}>
+      <h2 id="finale-heading">{copy.finaleTitle}</h2>
       <div className="candle-scene" aria-hidden="true">
         <div className="candle">
-          <span className="candle-flame" />
+          <span className="candle-flame"><i /></span>
+          <span className="candle-smoke" />
           <span className="candle-wick" />
         </div>
       </div>
       <div aria-live="polite">
         <p className="candle-message">
-          {lit ? "Let His light shine through you." : "The light was never meant to stop with you."}
+          {lit ? copy.candleLit : copy.candleUnlit}
         </p>
         <p className="candle-caption">
-          {lit ? "One light can illuminate another." : "Tap to light the candle."}
+          {lit ? copy.candleLitCaption : copy.candleUnlitCaption}
         </p>
       </div>
       <button
         ref={primaryButton}
         className="candle-primary"
         type="button"
-        onClick={lit ? shareGreeting : () => setLit(true)}
+        onClick={lit ? shareGreeting : () => setPhase("lit")}
       >
-        {lit ? "Pass the Light" : "Light the Candle"}
+        {lit ? copy.candleShare : copy.candleLight}
       </button>
       <div className="candle-actions">
-        {!lit && <button type="button" onClick={shareGreeting}>Share the greeting</button>}
+        {!lit && <button type="button" onClick={shareGreeting}>{copy.shareGreeting}</button>}
         <button
           type="button"
           onClick={() => {
-            const text = encodeURIComponent(`${greeting} ${greetingUrl()}`);
+            const text = encodeURIComponent(`${copy.sharedMessage} ${greetingUrl()}`);
             window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
           }}
         >
-          Share on WhatsApp
+          {copy.shareWhatsApp}
         </button>
-        <button type="button" onClick={copyLink}>Copy link</button>
-        {lit && <button type="button" onClick={resetCandle}>Experience again</button>}
+        <button type="button" onClick={copyLink}>{copy.shareCopy}</button>
+        {lit && <button type="button" onClick={resetCandle}>{copy.candleReset}</button>}
       </div>
       <p className="candle-status" role="status">{status}</p>
       {manualLink && (
         <label className="candle-manual-link">
-          Greeting link
+          {copy.manualLink}
           <input readOnly value={manualLink} onFocus={(event) => event.currentTarget.select()} />
         </label>
       )}

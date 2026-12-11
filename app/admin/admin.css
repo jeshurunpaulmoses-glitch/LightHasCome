@@ -1,0 +1,40 @@
+.admin {
+  max-width: min(100% - 2rem, 59rem);
+  margin: 2rem auto 4rem;
+  color: var(--ivory);
+}
+.admin a { color: var(--champagne); text-decoration: underline; }
+.admin h1 { margin-block: 1rem; font: 600 clamp(2.5rem, 7vw, 4rem) var(--font-headings), Georgia, serif; }
+.admin-form { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.admin-form label { display: grid; gap: 0.3rem; margin-block: 0.5rem; }
+.admin-form input, .admin-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem;
+  border: 1px solid #d9ad548f;
+  border-radius: 0.25rem;
+  background: var(--midnight);
+  color: var(--snow);
+}
+.admin-form button, .admin-button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 0.25rem;
+  background: var(--gold);
+  color: var(--midnight);
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-form button:disabled { opacity: 0.65; }
+.admin-fields, .admin-image {
+  padding: 0.75rem;
+  border: 1px solid #d9ad5477;
+  border-radius: 0.4rem;
+  background: var(--deep-blue);
+}
+.admin-fields summary { min-height: 44px; padding-block: 0.5rem; cursor: pointer; }
+.admin-image { margin-block: 0.75rem; }
+.admin-image img { width: 120px; height: auto; max-height: 90px; object-fit: contain; }
+.admin-form .admin-checkbox { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.admin-checkbox input { width: 1rem; min-height: auto; }

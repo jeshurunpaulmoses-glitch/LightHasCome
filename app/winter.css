@@ -397,3 +397,156 @@ body:has(#pause-christmas-motion:checked) .winter-tree::after { animation: none;
 @media (prefers-reduced-motion: reduce) {
   .winter-tree::after { animation: none; }
 }
+
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.school-logo {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.32rem;
+  width: 3.25rem;
+  min-height: 3.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--snow);
+}
+.school-logo img, .opening-emblem img { object-fit: contain; aspect-ratio: 1; }
+
+.gallery-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+.gallery-photos figure {
+  padding: 0.4rem 0.4rem 1rem;
+  background: var(--snow);
+  box-shadow: 0 0.35rem 1.25rem #37353635;
+}
+.gallery-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.opening-intro {
+  background:
+    radial-gradient(ellipse at 50% 49%, #10254455, #071426c9 78%),
+    url("/winter-village.webp") 64% center / cover no-repeat,
+    var(--midnight);
+}
+.opening-content {
+  gap: clamp(0.35rem, 2vh, 1rem);
+}
+.opening-emblem {
+  display: inline-block;
+  width: clamp(3.4rem, 13vmin, 6.5rem);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 2rem #d9ad5450;
+}
+.opening-bells {
+  width: min(66vw, 37vh, 19rem);
+  transform-origin: 50% 18%;
+  filter: drop-shadow(0 0 1rem #d9ad5480);
+  animation: bell-reveal 2850ms cubic-bezier(0.22, 0.65, 0.24, 1) both;
+}
+.opening-bells img { display: block; width: 100%; height: auto; }
+.opening-copy { text-shadow: 0 2px 8px var(--midnight), 0 1px 16px var(--midnight); }
+.opening-horizon { opacity: 0.3; }
+
+@keyframes bell-reveal {
+  0% { opacity: 0; transform: scale(0.66) rotate(-11deg) translateY(0.65rem); }
+  42% { opacity: 1; transform: scale(1.07) rotate(7deg); }
+  67% { transform: scale(1) rotate(-3deg); }
+  86% { transform: scale(1) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.candle-scene::before {
+  background:
+    radial-gradient(ellipse at 50% 36%, #ffd58082, transparent 36%),
+    radial-gradient(ellipse at 50% 76%, #d9ad5440, transparent 61%);
+  transition: opacity 520ms ease-out;
+}
+.candle {
+  background:
+    radial-gradient(ellipse at 50% 3%, #e7ce93 0 9%, transparent 36%),
+    linear-gradient(90deg, #8b7e67, #e1d3b2 19%, #fff3d4 46%, #c4ae82 83%, #89785a);
+}
+.candle::before {
+  height: 0.9rem;
+  background: radial-gradient(ellipse, #cbb085, #ffedc6 65%, #c8b394 100%);
+}
+.candle-wick {
+  z-index: 1;
+  inset-block-start: -0.42rem;
+  height: 0.83rem;
+  background: linear-gradient(#65402a, #211811 60%, #614d3b);
+}
+
+.candle-flame {
+  inset-block-end: calc(100% + 0.12rem);
+  width: 1.8rem;
+  height: 3.65rem;
+  clip-path: none;
+  background: none;
+  transform-origin: center bottom;
+}
+.candle-flame i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: path("M14 0 C13 17 24 26 28 40 C34 60 1 66 0 45 C0 31 11 18 14 0 Z");
+  background: radial-gradient(ellipse at 51% 93%, #6f91d6 0 9%, transparent 25%),
+    radial-gradient(ellipse at 50% 67%, #fff9df 0 27%, #ffe997 45%, transparent 64%),
+    linear-gradient(#ffb63e, #e48524 83%, #8384bd);
+  transform-origin: center bottom;
+}
+[data-phase="lit"] .candle-flame { animation: wick-ignite 550ms ease-out both; }
+[data-phase="lit"] .candle-flame i { animation: flame-drift 3.2s 550ms ease-in-out infinite alternate; }
+[data-phase="lit"] .candle-wick {
+  background: linear-gradient(#ff9f3e 0 15%, #382519 43%, #614d3b);
+}
+[data-phase="extinguished"] .candle-flame { animation: flame-snuff 330ms ease-in both; }
+.candle-smoke {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1.4rem;
+  height: 4.4rem;
+  opacity: 0;
+  border-radius: 45%;
+  background: linear-gradient(90deg, transparent 20%, #b9bfcb9e 54%, transparent 76%);
+  filter: blur(3px);
+  transform-origin: left bottom;
+}
+[data-phase="extinguished"] .candle-smoke { animation: wick-smoke 1.9s 200ms ease-out both; }
+
+@keyframes wick-ignite {
+  0% { opacity: 0; transform: scale(0.42, 0.16); }
+  38% { opacity: 1; transform: scale(0.76, 0.69) rotate(-5deg); }
+  71% { transform: scale(0.98, 1.12) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes flame-drift {
+  0%, 51% { transform: scale(1) rotate(-2deg); }
+  28% { transform: scale(0.9, 1.045) rotate(4deg); }
+  76% { transform: scale(1.035, 0.94) rotate(-4deg); }
+  100% { transform: scale(0.95, 1.01) rotate(2deg); }
+}
+@keyframes flame-snuff {
+  0% { opacity: 1; transform: scale(1); }
+  46% { opacity: 0.85; transform: scale(0.8, 0.65) rotate(14deg); }
+  100% { opacity: 0; transform: scale(0.3, 0.12) rotate(21deg); }
+}
+@keyframes wick-smoke {
+  0% { opacity: 0; transform: translate(-55%, 15%) scale(0.35, 0.55) skewX(8deg); }
+  25% { opacity: 0.46; }
+  100% { opacity: 0; transform: translate(-10%, -82%) scale(1.6, 1.4) skewX(-22deg); }
+}
+
+body:has(#pause-christmas-motion:checked) .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-bells, .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
+}

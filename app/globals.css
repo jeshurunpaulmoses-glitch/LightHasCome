@@ -599,22 +599,6 @@ html:has(.opening-intro[open]) {
   height: auto;
 }
 
-.opening-star {
-  display: grid;
-  place-items: center;
-  width: clamp(5rem, 20vmin, 11rem);
-  aspect-ratio: 1;
-  background: radial-gradient(circle, #ffda8973, transparent 69%);
-  animation: opening-star 2900ms ease-out both;
-}
-
-.opening-star span {
-  width: 59%;
-  aspect-ratio: 1;
-  background: radial-gradient(circle, var(--ivory) 12%, var(--gold) 64%);
-  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
-}
-
 .opening-copy {
   display: grid;
   font-family: var(--font-headings), Georgia, serif;
@@ -675,11 +659,6 @@ html:has(.opening-intro[open]) {
 @keyframes opening-particles {
   from { opacity: 0.4; scale: 1.25; }
   58%, to { opacity: 0.85; scale: 1; }
-}
-
-@keyframes opening-star {
-  0%, 15% { opacity: 0.18; scale: 0.4; }
-  65%, to { opacity: 1; scale: 1; }
 }
 
 @keyframes opening-first-line {

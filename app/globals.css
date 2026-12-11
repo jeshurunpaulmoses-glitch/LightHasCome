@@ -570,3 +570,182 @@ body {
   border-radius: 60% 60% 0 0;
   background: var(--midnight);
 }
+
+html:has(.opening-intro[open]) {
+  overflow: hidden;
+}
+
+.opening-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: auto;
+  color: var(--ivory);
+  background: radial-gradient(ellipse at 50% 65%, var(--deep-blue), var(--midnight) 72%);
+}
+
+.opening-intro[open] {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  animation: opening-out 5400ms both;
+}
+
+.opening-intro::backdrop {
+  background: transparent;
+}
+
+.opening-stars,
+.opening-horizon {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.opening-stars {
+  background-image:
+    radial-gradient(circle at 11% 27%, #f8d68d 1px, transparent 2px),
+    radial-gradient(circle at 23% 62%, #d4af67 1px, transparent 2px),
+    radial-gradient(circle at 29% 18%, #f8d68d 1px, transparent 2px),
+    radial-gradient(circle at 38% 47%, #d4af67 1px, transparent 2px),
+    radial-gradient(circle at 66% 23%, #f8d68d 1px, transparent 2px),
+    radial-gradient(circle at 73% 49%, #d4af67 1px, transparent 2px),
+    radial-gradient(circle at 85% 32%, #f8d68d 1px, transparent 2px),
+    radial-gradient(circle at 92% 64%, #d4af67 1px, transparent 2px);
+  animation: opening-particles 5400ms ease-out both;
+}
+
+.opening-horizon {
+  inset: auto 0 0;
+  height: 28%;
+  background: #060d18;
+  clip-path: polygon(0 52%, 16% 34%, 29% 50%, 48% 21%, 68% 51%, 84% 29%, 100% 43%, 100% 100%, 0 100%);
+  animation: opening-reveal 1200ms 1300ms both;
+}
+
+.opening-content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.5rem, 3vh, 1.75rem);
+  width: min(100%, 52rem);
+  padding: 1.25rem 1rem 5rem;
+  text-align: center;
+}
+
+.opening-emblem {
+  width: clamp(4.25rem, 16vmin, 8.5rem);
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--ivory);
+}
+
+.opening-emblem img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.opening-star {
+  display: grid;
+  place-items: center;
+  width: clamp(5rem, 20vmin, 11rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #ffda8973, transparent 69%);
+  animation: opening-star 2900ms ease-out both;
+}
+
+.opening-star span {
+  width: 59%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--ivory) 12%, var(--gold) 64%);
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+}
+
+.opening-copy {
+  display: grid;
+  font-family: var(--font-headings), Georgia, serif;
+}
+
+.opening-line,
+.opening-title {
+  grid-area: 1 / 1;
+}
+
+.opening-line {
+  align-self: center;
+  font-size: clamp(1.55rem, 5vw, 3rem);
+  animation: opening-first-line 2100ms both;
+}
+
+.opening-title {
+  animation: opening-reveal 950ms 2200ms both;
+}
+
+.opening-title p {
+  font-size: clamp(1.25rem, 4.5vw, 2.45rem);
+}
+
+.opening-title strong {
+  display: block;
+  color: var(--gold);
+  font-size: clamp(2.25rem, 8vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.opening-skip {
+  position: absolute;
+  inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--ivory);
+  background: var(--midnight);
+  cursor: pointer;
+}
+
+.opening-skip:hover {
+  color: var(--midnight);
+  background: var(--gold);
+}
+
+@keyframes opening-out {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes opening-particles {
+  from { opacity: 0.4; scale: 1.25; }
+  58%, to { opacity: 0.85; scale: 1; }
+}
+
+@keyframes opening-star {
+  0%, 15% { opacity: 0.18; scale: 0.4; }
+  65%, to { opacity: 1; scale: 1; }
+}
+
+@keyframes opening-first-line {
+  0%, 100% { opacity: 0; }
+  18%, 78% { opacity: 1; }
+}
+
+@keyframes opening-reveal {
+  from { opacity: 0; translate: 0 0.6rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-intro[open],
+  .opening-intro * {
+    animation: none;
+  }
+}

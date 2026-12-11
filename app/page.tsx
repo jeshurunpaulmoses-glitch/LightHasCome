@@ -1,3 +1,4 @@
+import OpeningIntro from "./opening-intro";
 import PassTheLight from "./pass-the-light";
 
 const sections = [
@@ -11,6 +12,7 @@ const sections = [
 export default function Home() {
   return (
     <>
+      <OpeningIntro />
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
         <a className="school-name" href="#intro">Anita Methodist School</a>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Noto_Sans_Tamil } from "next/font/google";
 import "./globals.css";
+import "./winter.css";
 
 const headings = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-headings" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });

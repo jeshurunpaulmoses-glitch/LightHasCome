@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 :root {
   /* School brand colours */
   --school-teal: #00ADAE;
@@ -146,12 +147,6 @@ body {
   font-size: clamp(1rem, 2vw, 1.125rem);
 }
 
-.star {
-  color: var(--gold);
-  font-size: clamp(3rem, 10vw, 7rem);
-  line-height: 1;
-}
-
 .hero,
 .finale {
   background: radial-gradient(ellipse at bottom, var(--deep-blue), var(--midnight) 75%);
@@ -215,39 +210,8 @@ body {
   }
 }
 
-.star {
-  display: grid;
-  place-items: center;
-  width: 1.55em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d4af6738, #d4af670d 68%, transparent 70%);
-}
-
 .hero {
   background: var(--deep-blue);
-}
-
-.hero-illustration {
-  position: relative;
-  display: grid;
-  place-items: end center;
-  width: min(100%, 30rem);
-  min-height: 9rem;
-  overflow: hidden;
-}
-
-.hero-illustration::after {
-  position: absolute;
-  inset: auto 0 0;
-  height: 44%;
-  background: var(--midnight);
-  clip-path: polygon(0 100%, 24% 42%, 42% 75%, 67% 10%, 100% 100%);
-  content: "";
-}
-
-.hero-illustration .star {
-  align-self: start;
 }
 
 .good-news {
@@ -523,12 +487,6 @@ body {
   background: var(--ivory);
   color: var(--school-charcoal);
   text-align: center;
-}
-
-.hero-controls {
-  display: flex;
-  gap: 0.75rem;
-  min-height: 44px;
 }
 
 .chapter cite {

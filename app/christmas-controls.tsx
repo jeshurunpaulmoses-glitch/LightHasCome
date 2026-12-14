@@ -5,6 +5,20 @@ import type { SiteCopy } from "./site-copy";
 
 const source = process.env.NEXT_PUBLIC_CHRISTMAS_AUDIO_URL || "/site-music.wav";
 
+function animateMenuIcon(summary: HTMLElement, peak: string, duration: number) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.querySelector<HTMLInputElement>("#pause-christmas-motion")?.checked) return;
+
+  const icon = summary.firstElementChild;
+  if (!icon) return;
+  icon.getAnimations().forEach(animation => animation.cancel());
+  icon.animate([
+    { transform: "none" },
+    { transform: peak, offset: 0.45 },
+    { transform: "none" },
+  ], { duration, easing: "ease-in-out" });
+}
+
 export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
   copy: SiteCopy;
   sections: { id: string; label: string }[];
@@ -55,7 +69,10 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
       <audio ref={audio} src={source} loop preload="none" onPlaying={() => setPlaying(true)} />
       <nav aria-label={copy.navigation}>
         <details ref={explore} name="christmas-tools" className="chapter-menu floating-menu">
-          <summary aria-label={copy.explore} title={copy.explore}><i className="search-symbol" aria-hidden="true" /></summary>
+          <summary aria-label={copy.explore} title={copy.explore}
+            onClick={event => animateMenuIcon(event.currentTarget, "scale(1.12)", 225)}>
+            <i className="search-symbol" aria-hidden="true" />
+          </summary>
           <ul className="section-nav">
             {sections.map(({ id, label }) => (
               <li key={id}><a href={`#${id}`} onClick={() => { if (explore.current) explore.current.open = false; }}>{label}</a></li>
@@ -64,7 +81,8 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
         </details>
       </nav>
       <details ref={settings} name="christmas-tools" className="chapter-menu floating-menu">
-        <summary aria-label={tamil ? "அமைப்புகள்" : "Settings"} title={tamil ? "அமைப்புகள்" : "Settings"}>
+        <summary aria-label={tamil ? "அமைப்புகள்" : "Settings"} title={tamil ? "அமைப்புகள்" : "Settings"}
+          onClick={event => animateMenuIcon(event.currentTarget, "rotate(52deg)", 300)}>
           <i className="settings-symbol" aria-hidden="true" />
         </summary>
         <ul className="section-nav settings-list">

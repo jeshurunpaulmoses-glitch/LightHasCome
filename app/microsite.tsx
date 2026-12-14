@@ -31,13 +31,6 @@ export default function Microsite({ english, images }: {
       <OpeningIntro copy={copy} />
       <ChristmasSky />
       <a className="skip-link" href="#main-content">{copy.skipContent}</a>
-      <header className="site-header">
-        <div className="school-brand">
-          <SchoolLogo image={images.logo} className="school-logo" />
-          <a className="school-name" href="#home">{copy.schoolName}</a>
-        </div>
-
-      </header>
       <FloatingControls copy={copy} sections={sections} tamil={tamil} toggleLanguage={() => setTamil(value => !value)} />
 
       <main id="main-content" tabIndex={-1}>

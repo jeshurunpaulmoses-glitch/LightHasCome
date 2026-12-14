@@ -67,7 +67,6 @@ body {
   clip-path: inset(50%);
 }
 
-.site-header,
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -77,22 +76,12 @@ body {
   padding: 0.75rem max(1rem, calc((100% - 72rem) / 2));
 }
 
-.site-header {
-  border-block-end: 1px solid var(--deep-blue);
-}
-
-.school-name {
-  color: var(--gold);
-  font-weight: 700;
-}
-
 .section-nav {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.5rem;
 }
 
-.site-header a,
 .site-footer a,
 .chapter-link {
   display: inline-flex;
@@ -475,10 +464,6 @@ body {
   border: 1px solid var(--gold);
   border-radius: 0.5rem;
   background: var(--midnight);
-}
-
-.site-header {
-  padding-block: 0.25rem;
 }
 
 .school-identity {

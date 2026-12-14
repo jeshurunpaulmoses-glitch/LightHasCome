@@ -124,14 +124,6 @@ body { isolation: isolate; }
 }
 @keyframes flight-bob { to { transform: translateY(0.8rem) rotate(-2deg); } }
 
-.site-header {
-  gap: 0.25rem 1.25rem;
-  padding-block: 2.05rem 0.5rem;
-  background: linear-gradient(#071426bd, #071426ef);
-  border-color: #d9ad5455;
-}
-
-.header-controls { display: flex; flex-wrap: wrap; gap: 0.25rem 0.65rem; }
 .winter-control {
   display: inline-flex;
   align-items: center;
@@ -442,8 +434,6 @@ body:has(#pause-christmas-motion:checked) .gospel-story > li { --gospel-duration
 .site-footer { background: #071426; border-top: 1px solid #d9ad5477; }
 
 @media (max-width: 40rem) {
-  .site-header { flex-direction: column; align-items: flex-start; }
-  .header-controls { width: 100%; justify-content: space-between; }
   .snowfall i:nth-child(n + 16), .festive-lights i:nth-child(n + 13) { display: none; }
   .christmas-sky { background-position: center, 86% bottom, center; }
   .nativity-scene { width: 100%; }
@@ -540,12 +530,6 @@ body:has(#pause-christmas-motion:checked) .winter-tree::after { animation: none;
 
 @media (prefers-reduced-motion: reduce) {
   .winter-tree::after { animation: none; }
-}
-
-.school-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
 }
 
 .school-logo {
@@ -731,7 +715,6 @@ body:has(#pause-christmas-motion:checked) .candle-panel :is(.candle-flame, .cand
   content: "";
 }
 .floating-menu[open] .settings-symbol::after { background: var(--gold); }
-.site-header { padding-inline-end: max(4.5rem, calc((100% - 72rem) / 2)); }
 
 html:has(.greeting-reader[open]) { overflow: hidden; }
 .greeting-reader {

@@ -27,7 +27,7 @@ export default function Microsite({ english, images }: {
   const photos = [images.gallery1, images.gallery2, images.gallery3].filter(photo => photo.src);
   return (
     <>
-      <OpeningIntro copy={copy} logo={images.logo} />
+      <OpeningIntro copy={copy} />
       <ChristmasSky />
       <a className="skip-link" href="#main-content">{copy.skipContent}</a>
       <header className="site-header">

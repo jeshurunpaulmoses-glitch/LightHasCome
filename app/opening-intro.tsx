@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { SchoolLogo } from "./school-logo";
-import type { ContentImage, SiteCopy } from "./site-copy";
+import type { SiteCopy } from "./site-copy";
 import "./opening-intro.css";
 
 const idleDuration = 1500;
-const transitionDuration = 2300;
+const transitionDuration = 2700;
 
-export default function OpeningIntro({ copy, logo }: { copy: SiteCopy; logo: ContentImage }) {
+export default function OpeningIntro({ copy }: { copy: SiteCopy }) {
   const intro = useRef<HTMLDialogElement>(null);
   const timer = useRef<number | undefined>(undefined);
 
@@ -70,9 +69,10 @@ export default function OpeningIntro({ copy, logo }: { copy: SiteCopy; logo: Con
         <div className="opening-dust" />
         <div className="opening-light" />
         <div className="opening-star-plate" />
-        <div className="opening-afterglow" />
       </div>
-      <SchoolLogo image={logo} className="opening-emblem" onClick={() => intro.current?.close()} />
+      <button type="button" className="opening-skip" onClick={() => intro.current?.close()}>
+        <span id="opening-skip-label">{copy.skipIntro}</span>
+      </button>
       <button type="button" className="opening-star-trigger" aria-labelledby="opening-skip-label" onClick={beginTransition} />
       <div className="opening-content">
         <div className="opening-copy">
@@ -82,9 +82,6 @@ export default function OpeningIntro({ copy, logo }: { copy: SiteCopy; logo: Con
             <strong>{copy.title}</strong>
           </div>
         </div>
-        <button type="button" className="opening-skip" onClick={() => intro.current?.close()}>
-          <span id="opening-skip-label">{copy.skipIntro}</span>
-        </button>
       </div>
     </dialog>
   );

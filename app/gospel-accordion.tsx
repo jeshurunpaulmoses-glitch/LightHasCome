@@ -26,11 +26,10 @@ export function GospelAccordion({ copy }: { copy: SiteCopy }) {
   }, [state.closing]);
 
   function selectCard(id: CardId) {
-    const motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      document.querySelector<HTMLInputElement>("#pause-christmas-motion")?.checked;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     setState(current => {
-      if (motionPaused) {
+      if (reducedMotion) {
         return { active: current.active === id ? null : id, closing: null, pending: null };
       }
       if (current.closing) {

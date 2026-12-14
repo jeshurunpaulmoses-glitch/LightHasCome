@@ -306,7 +306,6 @@ body { isolation: isolate; }
   cursor: pointer;
 }
 .gospel-toggle:focus-visible { outline-offset: 2px; }
-body:has(#pause-christmas-motion:checked) .gospel-story > li { --gospel-duration: 0ms; }
 @media (prefers-reduced-motion: reduce) {
   .gospel-story > li { --gospel-duration: 0ms; }
 }

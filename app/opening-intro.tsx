@@ -5,7 +5,7 @@ import { SchoolLogo } from "./school-logo";
 import type { ContentImage, SiteCopy } from "./site-copy";
 import "./opening-intro.css";
 
-const idleDuration = 3150;
+const idleDuration = 1500;
 const transitionDuration = 2300;
 
 export default function OpeningIntro({ copy, logo }: { copy: SiteCopy; logo: ContentImage }) {
@@ -76,14 +76,13 @@ export default function OpeningIntro({ copy, logo }: { copy: SiteCopy; logo: Con
       <button type="button" className="opening-star-trigger" aria-labelledby="opening-skip-label" onClick={beginTransition} />
       <div className="opening-content">
         <div className="opening-copy">
-          <p className="opening-line" aria-hidden="true">{copy.introOpening}</p>
+          <p hidden>{copy.introOpening}</p>
           <div className="opening-title">
-            <p>{copy.introReveal}</p>
+            <p hidden>{copy.introReveal}</p>
             <strong>{copy.title}</strong>
           </div>
         </div>
-        <button type="button" className="opening-skip" onClick={beginTransition}>
-          <span className="opening-sparkle" aria-hidden="true">✦</span>
+        <button type="button" className="opening-skip" onClick={() => intro.current?.close()}>
           <span id="opening-skip-label">{copy.skipIntro}</span>
         </button>
       </div>

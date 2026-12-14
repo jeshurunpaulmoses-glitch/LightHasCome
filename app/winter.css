@@ -331,8 +331,26 @@ body { isolation: isolate; }
 .greeting-envelope[data-open="true"] .envelope-flap { transform: rotateX(180deg); z-index: 0; }
 .greeting-envelope[data-open="true"] .envelope-card { opacity: 1; transform: translateY(-77%); }
 
-.finale { background: linear-gradient(#071426e8, #07142670); }
-.candle-panel { background: #071426f5; border-color: #d9ad5477; }
+.finale { background: linear-gradient(#071426a6, #0714264d); }
+.candle-panel {
+  background: linear-gradient(145deg, #2034519e, #071426bd 65%);
+  border-color: #ccddf16b;
+  box-shadow: inset 0 1px 0 #e2f0ff36, 0 1rem 3rem #0005;
+  backdrop-filter: blur(14px) saturate(1.12);
+}
+.candle-artwork {
+  position: absolute;
+  z-index: 2;
+  inset: 62% auto auto 50%;
+  translate: -50% -50%;
+  width: min(100%, 28rem);
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 2px 5px #030914);
+  transition: opacity 420ms ease;
+}
+[data-lit="true"] .candle-artwork { opacity: 1; }
 .site-footer { background: #071426; border-top: 1px solid #d9ad5477; }
 
 @media (max-width: 40rem) {
@@ -554,6 +572,7 @@ body:has(#pause-christmas-motion:checked) .candle-panel :is(.candle-flame, .cand
 
 @media (prefers-reduced-motion: reduce) {
   .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
+  .candle-artwork { transition: none; }
 }
 
 .floating-controls {

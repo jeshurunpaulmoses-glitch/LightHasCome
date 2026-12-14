@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 import type { SiteCopy } from "./site-copy";
@@ -50,12 +51,21 @@ export default function PassTheLight({ copy }: { copy: SiteCopy }) {
   return (
     <div className="chapter-inner candle-panel" data-lit={lit} data-phase={phase}>
       <h2 id="finale-heading">{copy.finaleTitle}</h2>
-      <div className="candle-scene" aria-hidden="true">
-        <div className="candle">
+      <div className="candle-scene">
+        <div className="candle" aria-hidden="true">
           <span className="candle-flame"><i /></span>
           <span className="candle-smoke" />
           <span className="candle-wick" />
         </div>
+        <Image
+          className="candle-artwork"
+          src="/light-shines-in-darkness.webp"
+          alt="The light shines in the darkness. John 1:5."
+          aria-hidden={!lit}
+          width={960}
+          height={480}
+          unoptimized
+        />
       </div>
       <div aria-live="polite">
         <p className="candle-message">

@@ -731,7 +731,7 @@ html:has(.greeting-reader[open]) { overflow: hidden; }
 }
 @keyframes card-backdrop-out {
   0% { opacity: 1; }
-  86%, 100% { opacity: 0; }
+  68%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .greeting-reader[open]::backdrop,

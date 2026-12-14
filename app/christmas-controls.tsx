@@ -87,13 +87,12 @@ export function GreetingCard({ copy }: { copy: SiteCopy }) {
   const opening = useRef<Animation | null>(null);
   const closing = useRef(false);
 
-  function motionAllowed() {
-    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      !document.querySelector<HTMLInputElement>("#pause-christmas-motion")?.checked;
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
   async function wobble() {
-    if (!motionAllowed()) return;
+    if (prefersReducedMotion()) return;
     await envelope.current?.animate([
       { transform: "rotate(0)" },
       { transform: "rotate(-2deg) translateY(-3px)" },
@@ -121,7 +120,10 @@ export function GreetingCard({ copy }: { copy: SiteCopy }) {
     const target = pocket.current;
     if (!reader || !sheet || !target) return;
     reader.showModal();
-    if (!motionAllowed()) return;
+    if (prefersReducedMotion()) {
+      opening.current = sheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
+      return;
+    }
     const tucked = pocketTransform(sheet, target);
     reader.dataset.phase = "opening";
     opening.current = sheet.animate([
@@ -139,14 +141,21 @@ export function GreetingCard({ copy }: { copy: SiteCopy }) {
     const target = pocket.current;
     if (!reader?.open || closing.current) return;
     closing.current = true;
-    if (motionAllowed() && sheet && target) {
+    if (sheet && target) {
       await opening.current?.finished.catch(() => {});
+      if (prefersReducedMotion()) {
+        const fade = sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
+        await fade.finished.catch(() => {});
+        reader.close();
+        fade.cancel();
+        return;
+      }
       const tucked = pocketTransform(sheet, target);
       reader.dataset.phase = "closing";
       const fold = sheet.animate([
         { transform: "none", opacity: 1 },
         { transform: "scale(.86,.87) rotateX(9deg)", opacity: 1, offset: 0.32 },
-        { transform: tucked, opacity: 1, offset: 0.89 },
+        { transform: tucked, opacity: 1, offset: 0.87 },
         { transform: tucked, opacity: 0 },
       ], { duration: 680, easing: "cubic-bezier(.42,0,.5,1)", fill: "forwards" });
       await fold.finished.catch(() => {});

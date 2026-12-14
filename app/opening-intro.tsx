@@ -19,7 +19,11 @@ export default function OpeningIntro({ copy, logo }: { copy: SiteCopy; logo: Con
 
     let timer: number;
     const frame = window.requestAnimationFrame(() => {
-      if (motion.matches || (window.location.hash && !isReload)) return;
+      if (isReload) {
+        history.replaceState(history.state, "", window.location.pathname + window.location.search);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      if (motion.matches || window.location.hash) return;
       dialog.showModal();
       timer = window.setTimeout(() => dialog.close(), introDuration);
     });
@@ -37,10 +41,9 @@ export default function OpeningIntro({ copy, logo }: { copy: SiteCopy; logo: Con
   }, []);
 
   function revealPage() {
-    const section = document.querySelector(":target")?.closest<HTMLElement>("section, main");
-    const destination = section ?? document.getElementById("home");
-    destination?.focus({ preventScroll: true });
-    destination?.scrollIntoView({ behavior: "instant" });
+    const home = document.getElementById("home");
+    home?.focus({ preventScroll: true });
+    home?.scrollIntoView({ behavior: "instant" });
   }
 
   return (

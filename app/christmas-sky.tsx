@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 import type { SiteCopy } from "./site-copy";
 
@@ -39,19 +39,62 @@ export function ChristmasSky() {
 }
 
 export function ChristmasRibbon({ copy, tamil }: { copy: SiteCopy; tamil: boolean }) {
+  const ribbon = useRef<HTMLElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [motion, setMotion] = useState<"auto" | "play" | "pause">("auto");
+
+  function setPlaying(playing: boolean) {
+    const outer = ribbon.current;
+    const scroller = viewport.current;
+    const row = track.current;
+    if (!outer || !scroller || !row) return;
+
+    if (playing) {
+      if (outer.dataset.motion === "play") return;
+      const position = scroller.scrollLeft;
+      scroller.scrollLeft = 0;
+      outer.dataset.motion = "play";
+      scroller.tabIndex = -1;
+      const animation = row.getAnimations()[0];
+      const cycleWidth = row.firstElementChild?.getBoundingClientRect().width;
+      const duration = animation?.effect?.getComputedTiming().duration;
+      if (animation && cycleWidth && typeof duration === "number") {
+        animation.currentTime = (position % cycleWidth) / cycleWidth * duration;
+      }
+    } else {
+      if (outer.dataset.motion === "pause") return;
+      const transform = getComputedStyle(row).transform;
+      const offset = transform === "none" ? 0 : -new DOMMatrixReadOnly(transform).m41;
+      outer.dataset.motion = "pause";
+      scroller.tabIndex = 0;
+      scroller.scrollLeft = offset;
+    }
+  }
+
+  useEffect(() => {
+    const pause = document.querySelector<HTMLInputElement>("#pause-christmas-motion");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreferences = () => setPlaying(!pause?.checked && !reducedMotion.matches);
+    syncPreferences();
+    pause?.addEventListener("change", syncPreferences);
+    reducedMotion.addEventListener("change", syncPreferences);
+    return () => {
+      pause?.removeEventListener("change", syncPreferences);
+      reducedMotion.removeEventListener("change", syncPreferences);
+    };
+  }, []);
+
   const messages = [copy.ribbon1, copy.ribbon2, copy.ribbon3, copy.ribbon4, copy.ribbon5, copy.ribbon6];
   return (
-    <aside className="christmas-ribbon" aria-label={copy.ribbonLabel} data-motion={motion}>
-      <div className="ribbon-window">
+    <aside ref={ribbon} className="christmas-ribbon" aria-label={copy.ribbonLabel}>
+      <div ref={viewport} className="ribbon-window" role="group" aria-label={copy.ribbonLabel} tabIndex={-1}>
         <div className="ribbon-track" ref={track}>
           <ul>{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
           <ul aria-hidden="true">{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
         </div>
       </div>
       <button className="ribbon-toggle" type="button" onClick={() => {
-        if (track.current) setMotion(getComputedStyle(track.current).animationName === "none" ? "play" : "pause");
+        if (track.current) setPlaying(getComputedStyle(track.current).animationName === "none");
       }}>
         <span className="ribbon-pause"><span aria-hidden="true">Ⅱ</span><span className="sr-only">{tamil ? "செய்தி நகர்வை நிறுத்து" : "Pause message ribbon"}</span></span>
         <span className="ribbon-play"><span aria-hidden="true">▶</span><span className="sr-only">{tamil ? "செய்தி நகர்வை இயக்கு" : "Play message ribbon"}</span></span>

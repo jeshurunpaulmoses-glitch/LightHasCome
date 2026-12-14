@@ -84,7 +84,7 @@ export const defaultCopy = Object.assign({}, ...Object.values(contentGroups)) as
 
 export const imageFields = {
   logo: { label: "School logo", src: "/anita-methodist-logo.png", alt: "Anita Methodist School · Lead Kindly Light" },
-  nativity: { label: "Nativity", src: "/nativity.webp", alt: "Mary and Joseph beside the infant Jesus in a manger, with sheep outside the lantern-lit stable and the Star of Bethlehem overhead." },
+  nativity: { label: "Nativity", src: "/christmas-hero.webp", alt: "A golden star shines over a manger beside the words “For unto us a child is born,” Isaiah 9:6–7." },
   gallery1: { label: "Gallery photo 1", src: "", alt: "" },
   gallery2: { label: "Gallery photo 2", src: "", alt: "" },
   gallery3: { label: "Gallery photo 3", src: "", alt: "" },

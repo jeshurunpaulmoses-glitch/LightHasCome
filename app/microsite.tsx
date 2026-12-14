@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import type { ContentImage, ImageKey, SiteCopy } from "./site-copy";
+import { imageFields, type ContentImage, type ImageKey, type SiteCopy } from "./site-copy";
 import { tamilCopy } from "./tamil-copy";
 import { SchoolLogo } from "./school-logo";
 import { GreetingCard, FloatingControls } from "./christmas-controls";
@@ -44,16 +44,16 @@ export default function Microsite({ english, images }: {
           <div className="chapter-inner">
             <span id="intro" className="legacy-anchor" aria-hidden="true" />
             <span id="christmas" className="legacy-anchor" aria-hidden="true" />
-            <p className="school-identity">{copy.schoolName}</p>
+            <SchoolLogo image={images.logo} className="hero-school-logo" />
             <h1 id="hero-heading">{copy.title}</h1>
             <p>{copy.tagline}</p>
             <cite>{copy.heroScripture}</cite>
             <figure className="nativity-scene">
               <Image
                 src={images.nativity.src}
-                alt={tamil && images.nativity.src === "/nativity.webp" ? "பெத்லகேம் நட்சத்திரத்தின் கீழ், மாட்டுத்தொழுவத்தில் குழந்தை இயேசுவுடன் மரியாவும் யோசேப்பும்." : images.nativity.alt}
-                width={1200}
-                height={800}
+                alt={tamil && images.nativity.src === imageFields.nativity.src ? "ஒரு பொன்னிற நட்சத்திரம் தீவனத் தொட்டியின் மேல் ஒளிர்கிறது. அருகில் ‘நமக்கு ஒரு குழந்தை பிறந்திருக்கிறார்’ என்று எழுதப்பட்டுள்ளது. ஏசாயா 9:6–7." : images.nativity.alt}
+                width={900}
+                height={600}
                 sizes="(max-width: 700px) 94vw, 880px"
                 loading="eager"
                 unoptimized

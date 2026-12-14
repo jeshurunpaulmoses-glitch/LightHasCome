@@ -167,11 +167,14 @@ body { isolation: isolate; }
   line-height: 0.92;
   text-shadow: 0 0 1.5rem #d9ad5440;
 }
-.hero .school-identity {
-  background: #071426;
-  border: 1px solid #d9ad5470;
-  color: var(--ivory);
-  letter-spacing: 0.07em;
+.hero-school-logo {
+  display: block;
+  width: clamp(4.5rem, 14vw, 7.5rem);
+}
+.hero-school-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .hero .chapter-link { background: var(--midnight); }
 .hero .chapter-link:hover { background: var(--gold); }

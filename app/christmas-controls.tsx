@@ -34,15 +34,25 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
   useEffect(() => {
     const player = audio.current;
     if (!player) return;
-    const start = () => {
-      if (player.paused) void player.play().catch(() => {});
-    };
-    start();
-    window.addEventListener("pointerdown", start, { once: true });
-    window.addEventListener("keydown", start, { once: true });
+    const activationEvents = ["pointerup", "click", "keydown"] as const;
+    function stopRetrying() {
+      for (const event of activationEvents) window.removeEventListener(event, retryOnActivation);
+    }
+    function retryOnActivation(event: Event) {
+      if (!event.isTrusted || navigator.userActivation?.isActive === false) return;
+      if (player?.paused) void player.play().catch(() => {});
+    }
+
+    for (const event of activationEvents) window.addEventListener(event, retryOnActivation);
+    player.addEventListener("playing", stopRetrying, { once: true });
+    if (player.paused) {
+      void player.play().catch(() => {});
+    } else if (player.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+      stopRetrying();
+    }
     return () => {
-      window.removeEventListener("pointerdown", start);
-      window.removeEventListener("keydown", start);
+      stopRetrying();
+      player.removeEventListener("playing", stopRetrying);
     };
   }, []);
 
@@ -66,7 +76,8 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
         menu.querySelector("summary")?.focus();
       }
     }}>
-      <audio ref={audio} src={source} loop preload="none" onPlaying={() => setPlaying(true)} />
+      <audio ref={audio} src={source} autoPlay loop preload="auto"
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <nav aria-label={copy.navigation}>
         <details ref={explore} name="christmas-tools" className="chapter-menu floating-menu">
           <summary aria-label={copy.explore} title={copy.explore}

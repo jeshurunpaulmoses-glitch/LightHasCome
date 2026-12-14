@@ -57,15 +57,18 @@ export default function PassTheLight({ copy }: { copy: SiteCopy }) {
           <span className="candle-smoke" />
           <span className="candle-wick" />
         </div>
-        <Image
-          className="candle-artwork"
-          src="/light-shines-in-darkness.webp"
-          alt="The light shines in the darkness. John 1:5."
-          aria-hidden={!lit}
-          width={960}
-          height={480}
-          unoptimized
-        />
+        <div className="candle-artwork" aria-hidden={!lit}>
+          <Image
+            src="/light-shines-in-darkness.webp"
+            alt="The light shines in the darkness. John 1:5."
+            width={960}
+            height={480}
+            unoptimized
+          />
+          <span className="candle-glint candle-glint-left" aria-hidden="true" />
+          <span className="candle-glint candle-glint-center" aria-hidden="true" />
+          <span className="candle-glint candle-glint-right" aria-hidden="true" />
+        </div>
       </div>
       <div aria-live="polite">
         <p className="candle-message">

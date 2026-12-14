@@ -341,16 +341,37 @@ body { isolation: isolate; }
 .candle-artwork {
   position: absolute;
   z-index: 2;
-  inset: 62% auto auto 50%;
+  inset: 67% auto auto 50%;
   translate: -50% -50%;
-  width: min(100%, 28rem);
-  height: auto;
+  width: min(62%, 12.5rem);
   pointer-events: none;
   opacity: 0;
   filter: drop-shadow(0 2px 5px #030914);
   transition: opacity 420ms ease;
 }
 [data-lit="true"] .candle-artwork { opacity: 1; }
+.candle-artwork img { display: block; width: 100%; height: auto; }
+.candle-glint {
+  position: absolute;
+  width: clamp(0.55rem, 2vw, 0.95rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse, #f9fdff 0%, #dcf1ffc7 14%, #c5dcff45 34%, transparent 66%),
+    linear-gradient(90deg, transparent, #f1fcfff0 50%, transparent) center / 100% 1px no-repeat,
+    linear-gradient(transparent, #f1fcfff0 50%, transparent) center / 1px 100% no-repeat;
+}
+.candle-glint-left { inset: 22% auto auto 21.5%; --glint-delay: 0.65s; }
+.candle-glint-center { inset: 17% auto auto 50%; --glint-delay: 1.45s; }
+.candle-glint-right { inset: 22% auto auto 78.5%; --glint-delay: 2.35s; }
+[data-lit="true"] .candle-glint { animation: candle-star-glint 4.8s var(--glint-delay) ease-in-out infinite both; }
+@keyframes candle-star-glint {
+  0%, 100% { opacity: 0; transform: scale(.65); }
+  12% { opacity: .92; transform: scale(1.18); }
+  25% { opacity: .14; transform: scale(.88); }
+  39% { opacity: 0; }
+}
 .site-footer { background: #071426; border-top: 1px solid #d9ad5477; }
 
 @media (max-width: 40rem) {
@@ -568,10 +589,10 @@ body:has(#pause-christmas-motion:checked) .winter-tree::after { animation: none;
   100% { opacity: 0; transform: translate(-10%, -82%) scale(1.6, 1.4) skewX(-22deg); }
 }
 
-body:has(#pause-christmas-motion:checked) .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
+body:has(#pause-christmas-motion:checked) .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke, .candle-glint) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
+  .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke, .candle-glint) { animation: none; }
   .candle-artwork { transition: none; }
 }
 

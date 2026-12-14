@@ -248,9 +248,76 @@ body { isolation: isolate; }
 }
 @keyframes ribbon-scroll { to { transform: translateX(-50%); } }
 
-.good-news { background: linear-gradient(#071426ee, #102544ea); }
-.gospel-story li { background: #071426e8; border-color: #d9ad5477; }
-.gospel-story li:nth-child(2) { background: #102544; }
+.good-news { background: linear-gradient(#071426b8, #102544a8); }
+.gospel-story { align-items: start; }
+.gospel-story > li {
+  --gospel-duration: 460ms;
+  --gospel-ease: cubic-bezier(.45, 0, .25, 1);
+  position: relative;
+  align-content: start;
+  place-items: center;
+  padding: 1.25rem 1.1rem 0.9rem;
+  border-color: #d9ad5477;
+  background: linear-gradient(150deg, #23354d9e, #071426c7 70%);
+  box-shadow: inset 0 1px 0 #e1eeff20;
+  backdrop-filter: blur(12px) saturate(1.12);
+  transition: padding var(--gospel-duration) var(--gospel-ease);
+}
+.gospel-story > li:nth-child(2) {
+  background: linear-gradient(150deg, #284268b8, #102544d4 70%);
+}
+.gospel-story > li[data-expanded="true"] { padding-top: 0.85rem; }
+.gospel-story > li > .story-art {
+  transition: transform var(--gospel-duration) var(--gospel-ease);
+}
+.gospel-story > li[data-expanded="true"] > .story-art { transform: translateY(-0.08rem); }
+.gospel-summary,
+.gospel-details {
+  display: grid;
+  width: 100%;
+  transition: grid-template-rows var(--gospel-duration) var(--gospel-ease);
+}
+.gospel-summary,
+[data-expanded="true"] > .gospel-details { grid-template-rows: 1fr; }
+.gospel-details,
+[data-expanded="true"] > .gospel-summary { grid-template-rows: 0fr; }
+.gospel-summary > div,
+.gospel-details > div {
+  min-height: 0;
+  overflow: hidden;
+  transition: opacity var(--gospel-duration) var(--gospel-ease),
+    transform var(--gospel-duration) var(--gospel-ease);
+}
+.gospel-details > div,
+[data-expanded="true"] > .gospel-summary > div { opacity: 0; transform: translateY(0.28rem); }
+[data-expanded="true"] > .gospel-details > div { opacity: 1; transform: none; }
+.gospel-details cite {
+  display: block;
+  margin: 0.45rem auto 0;
+  font-size: clamp(1rem, 2.1vw, 1.3rem);
+}
+.gospel-chevron {
+  width: 0.48rem;
+  height: 0.48rem;
+  margin-block: 0.65rem 0.15rem;
+  border: solid var(--gold);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform var(--gospel-duration) var(--gospel-ease);
+}
+[data-expanded="true"] > .gospel-chevron { transform: rotate(225deg); }
+.gospel-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.gospel-toggle:focus-visible { outline-offset: 2px; }
+body:has(#pause-christmas-motion:checked) .gospel-story > li { --gospel-duration: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  .gospel-story > li { --gospel-duration: 0ms; }
+}
 
 .chapter-light {
   background: radial-gradient(ellipse at 50% 15%, var(--snow), var(--ivory) 68%);

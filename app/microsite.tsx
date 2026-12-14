@@ -9,6 +9,7 @@ import { GreetingCard, FloatingControls } from "./christmas-controls";
 import { ChristmasRibbon, ChristmasSky } from "./christmas-sky";
 import OpeningIntro from "./opening-intro";
 import PassTheLight from "./pass-the-light";
+import { GospelAccordion } from "./gospel-accordion";
 
 export default function Microsite({ english, images }: {
   english: SiteCopy;
@@ -71,11 +72,7 @@ export default function Microsite({ english, images }: {
         <section id="good-news" className="chapter good-news" aria-labelledby="good-news-heading" tabIndex={-1}>
           <div className="chapter-inner">
             <h2 id="good-news-heading">{copy.gospelTitle}</h2>
-            <ol className="gospel-story">
-              <li><figure className="story-art story-manger" aria-hidden="true" /><h3>{copy.mangerTitle}</h3><p>{copy.mangerCopy}</p></li>
-              <li><figure className="story-art story-cross" aria-hidden="true" /><h3>{copy.crossTitle}</h3><p>{copy.crossCopy}</p></li>
-              <li><figure className="story-art story-tomb" aria-hidden="true" /><h3>{copy.tombTitle}</h3><p>{copy.tombCopy}</p></li>
-            </ol>
+            <GospelAccordion copy={copy} />
             <p>{copy.gospelClosing}</p>
             <cite>{copy.gospelScripture}</cite>
           </div>

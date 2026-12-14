@@ -83,7 +83,7 @@ export type SiteCopy = Record<CopyKey, string>;
 export const defaultCopy = Object.assign({}, ...Object.values(contentGroups)) as SiteCopy;
 
 export const imageFields = {
-  logo: { label: "School logo", src: "/anita-methodist-logo.png", alt: "Anita Methodist School · Lead Kindly Light" },
+  logo: { label: "School logo", src: "/anita-methodist-logo-v2.png", alt: "Anita Methodist School · Lead Kindly Light" },
   nativity: { label: "Nativity", src: "/christmas-hero.webp", alt: "A golden star shines over a manger beside the words “For unto us a child is born,” Isaiah 9:6–7." },
   gallery1: { label: "Gallery photo 1", src: "", alt: "" },
   gallery2: { label: "Gallery photo 2", src: "", alt: "" },

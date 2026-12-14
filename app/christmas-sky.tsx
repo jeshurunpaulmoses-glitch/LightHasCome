@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 
 import type { SiteCopy } from "./site-copy";
 
@@ -38,14 +38,24 @@ export function ChristmasSky() {
   );
 }
 
-export function ChristmasRibbon({ copy }: { copy: SiteCopy }) {
+export function ChristmasRibbon({ copy, tamil }: { copy: SiteCopy; tamil: boolean }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [motion, setMotion] = useState<"auto" | "play" | "pause">("auto");
   const messages = [copy.ribbon1, copy.ribbon2, copy.ribbon3, copy.ribbon4, copy.ribbon5, copy.ribbon6];
   return (
-    <aside className="christmas-ribbon" aria-label={copy.ribbonLabel}>
-      <div className="ribbon-track">
-        <ul>{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
-        <ul aria-hidden="true">{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
+    <aside className="christmas-ribbon" aria-label={copy.ribbonLabel} data-motion={motion}>
+      <div className="ribbon-window">
+        <div className="ribbon-track" ref={track}>
+          <ul>{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
+          <ul aria-hidden="true">{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
+        </div>
       </div>
+      <button className="ribbon-toggle" type="button" onClick={() => {
+        if (track.current) setMotion(getComputedStyle(track.current).animationName === "none" ? "play" : "pause");
+      }}>
+        <span className="ribbon-pause"><span aria-hidden="true">Ⅱ</span><span className="sr-only">{tamil ? "செய்தி நகர்வை நிறுத்து" : "Pause message ribbon"}</span></span>
+        <span className="ribbon-play"><span aria-hidden="true">▶</span><span className="sr-only">{tamil ? "செய்தி நகர்வை இயக்கு" : "Play message ribbon"}</span></span>
+      </button>
     </aside>
   );
 }

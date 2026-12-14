@@ -197,13 +197,39 @@ body { isolation: isolate; }
 }
 
 .christmas-ribbon {
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   border-block: 1px solid var(--gold);
   background: linear-gradient(90deg, var(--burgundy), var(--evergreen) 53%, var(--burgundy));
   color: var(--snow);
 }
-.ribbon-track { display: flex; width: max-content; animation: ribbon-scroll 66s linear infinite; }
-.ribbon-track ul { display: flex; align-items: center; white-space: nowrap; }
+.ribbon-window { overflow: hidden; }
+.ribbon-track {
+  display: flex;
+  width: var(--ribbon-width, max-content);
+  animation: var(--ribbon-animation, ribbon-scroll) 54s linear infinite;
+}
+.ribbon-track ul {
+  display: flex;
+  flex-wrap: var(--ribbon-wrap, nowrap);
+  justify-content: var(--ribbon-alignment, space-around);
+  align-items: center;
+  min-width: var(--ribbon-min-width, 100vw);
+  white-space: var(--ribbon-whitespace, nowrap);
+}
+.ribbon-track ul[aria-hidden] { display: var(--ribbon-repeat, flex); }
+.ribbon-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-end: 0.35rem;
+  border-radius: 50%;
+  color: var(--champagne);
+  cursor: pointer;
+}
+.ribbon-toggle:hover { background: var(--midnight); }
+.ribbon-pause { display: var(--ribbon-pause-display, inline); }
+.ribbon-play { display: var(--ribbon-play-display, none); }
 .ribbon-track li {
   display: flex;
   align-items: center;
@@ -317,20 +343,37 @@ body { isolation: isolate; }
 }
 
 body:has(#pause-christmas-motion:checked) :is(.snowfall, .sleigh-flight) { display: none; }
-body:has(#pause-christmas-motion:checked) :is(.sky-stars, .sky-clouds, .festive-lights i, .greeting-garland, .ribbon-track) { animation: none; }
+body:has(#pause-christmas-motion:checked) :is(.sky-stars, .sky-clouds, .festive-lights i, .greeting-garland) { animation: none; }
 body:has(#pause-christmas-motion:checked) .nativity-scene::after { animation: none; }
-body:has(#pause-christmas-motion:checked) .ribbon-track { width: auto; }
-body:has(#pause-christmas-motion:checked) .ribbon-track ul { flex-wrap: wrap; justify-content: center; white-space: normal; }
-body:has(#pause-christmas-motion:checked) .ribbon-track ul[aria-hidden] { display: none; }
+body:has(#pause-christmas-motion:checked) .christmas-ribbon[data-motion="auto"],
+.christmas-ribbon[data-motion="pause"] {
+  --ribbon-animation: none;
+  --ribbon-width: auto;
+  --ribbon-wrap: wrap;
+  --ribbon-alignment: center;
+  --ribbon-min-width: 0;
+  --ribbon-whitespace: normal;
+  --ribbon-repeat: none;
+  --ribbon-pause-display: none;
+  --ribbon-play-display: inline;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .snowfall, .sleigh-flight, .motion-control { display: none; }
-  .sky-stars, .sky-clouds, .festive-lights i, .nativity-scene::after, .greeting-garland, .ribbon-track {
+  .sky-stars, .sky-clouds, .festive-lights i, .nativity-scene::after, .greeting-garland {
     animation: none;
   }
-  .ribbon-track { width: auto; }
-  .ribbon-track ul { flex-wrap: wrap; justify-content: center; white-space: normal; }
-  .ribbon-track ul[aria-hidden] { display: none; }
+  .christmas-ribbon[data-motion="auto"] {
+    --ribbon-animation: none;
+    --ribbon-width: auto;
+    --ribbon-wrap: wrap;
+    --ribbon-alignment: center;
+    --ribbon-min-width: 0;
+    --ribbon-whitespace: normal;
+    --ribbon-repeat: none;
+    --ribbon-pause-display: none;
+    --ribbon-play-display: inline;
+  }
   .envelope-card, .envelope-flap { transition: none; }
 }
 

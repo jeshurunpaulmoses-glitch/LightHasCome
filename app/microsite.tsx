@@ -66,7 +66,7 @@ export default function Microsite({ english, images }: {
           </div>
         </section>
 
-        <ChristmasRibbon copy={copy} />
+        <ChristmasRibbon copy={copy} tamil={tamil} />
 
         <section id="good-news" className="chapter good-news" aria-labelledby="good-news-heading" tabIndex={-1}>
           <div className="chapter-inner">

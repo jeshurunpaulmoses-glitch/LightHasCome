@@ -449,7 +449,7 @@ body:has(#pause-christmas-motion:checked) .winter-tree::after { animation: none;
   border-radius: 50%;
   background: var(--snow);
 }
-.school-logo img, .opening-emblem img { object-fit: contain; aspect-ratio: 1; }
+.school-logo img { object-fit: contain; aspect-ratio: 1; }
 
 .gallery-photos {
   display: grid;
@@ -463,39 +463,6 @@ body:has(#pause-christmas-motion:checked) .winter-tree::after { animation: none;
   box-shadow: 0 0.35rem 1.25rem #37353635;
 }
 .gallery-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-
-.opening-intro {
-  background:
-    radial-gradient(ellipse at 50% 49%, #10254455, #071426c9 78%),
-    url("/winter-village.webp") 64% center / cover no-repeat,
-    var(--midnight);
-}
-.opening-content {
-  gap: clamp(0.35rem, 2vh, 1rem);
-}
-.opening-emblem {
-  display: inline-block;
-  width: clamp(3.4rem, 13vmin, 6.5rem);
-  border: 1px solid var(--gold);
-  box-shadow: 0 0 2rem #d9ad5450;
-}
-.opening-bells {
-  width: min(66vw, 37vh, 19rem);
-  transform-origin: 50% 18%;
-  filter: drop-shadow(0 0 1rem #d9ad5480);
-  animation: bell-reveal 2850ms cubic-bezier(0.22, 0.65, 0.24, 1) both;
-}
-.opening-bells img { display: block; width: 100%; height: auto; }
-.opening-copy { text-shadow: 0 2px 8px var(--midnight), 0 1px 16px var(--midnight); }
-.opening-horizon { opacity: 0.3; }
-
-@keyframes bell-reveal {
-  0% { opacity: 0; transform: scale(0.66) rotate(-11deg) translateY(0.65rem); }
-  42% { opacity: 1; transform: scale(1.07) rotate(7deg); }
-  67% { transform: scale(1) rotate(-3deg); }
-  86% { transform: scale(1) rotate(1deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
 
 .candle-scene::before {
   background:
@@ -583,7 +550,7 @@ body:has(#pause-christmas-motion:checked) .winter-tree::after { animation: none;
 body:has(#pause-christmas-motion:checked) .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .opening-bells, .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
+  .candle-panel :is(.candle-flame, .candle-flame i, .candle-smoke) { animation: none; }
 }
 
 .floating-controls {

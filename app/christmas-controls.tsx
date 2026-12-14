@@ -80,12 +80,20 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
 export function GreetingCard({ copy }: { copy: SiteCopy }) {
   const [open, setOpen] = useState(false);
   const envelope = useRef<HTMLDivElement>(null);
+  const pocket = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const paper = useRef<HTMLElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const opening = useRef<Animation | null>(null);
+  const closing = useRef(false);
+
+  function motionAllowed() {
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !document.querySelector<HTMLInputElement>("#pause-christmas-motion")?.checked;
+  }
 
   async function wobble() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        document.querySelector<HTMLInputElement>("#pause-christmas-motion")?.checked) return;
+    if (!motionAllowed()) return;
     await envelope.current?.animate([
       { transform: "rotate(0)" },
       { transform: "rotate(-2deg) translateY(-3px)" },
@@ -94,14 +102,65 @@ export function GreetingCard({ copy }: { copy: SiteCopy }) {
     ], { duration: 280, easing: "ease-in-out" }).finished.catch(() => {});
   }
 
+  function pocketTransform(sheet: HTMLElement, target: HTMLElement) {
+    const card = sheet.getBoundingClientRect();
+    const slot = target.getBoundingClientRect();
+    const x = slot.left + slot.width / 2 - (card.left + card.width / 2);
+    const y = slot.top + slot.height * 0.52 - (card.top + card.height / 2);
+    const width = slot.width * 0.82 / card.width;
+    const height = slot.height * 0.44 / card.height;
+    return `translate(${x}px, ${y}px) scale(${width}, ${height})`;
+  }
+
   async function openCard() {
     if (open) return;
     setOpen(true);
     await wobble();
-    dialog.current?.showModal();
+    const reader = dialog.current;
+    const sheet = paper.current;
+    const target = pocket.current;
+    if (!reader || !sheet || !target) return;
+    reader.showModal();
+    if (!motionAllowed()) return;
+    const tucked = pocketTransform(sheet, target);
+    reader.dataset.phase = "opening";
+    opening.current = sheet.animate([
+      { transform: tucked, opacity: 0 },
+      { transform: `${tucked} translateY(-32px)`, opacity: 1, offset: 0.19 },
+      { transform: "translateY(-0.6rem) scale(1.018)", offset: 0.82 },
+      { transform: "none", opacity: 1 },
+    ], { duration: 750, easing: "cubic-bezier(.2,.72,.28,1)" });
+    await opening.current.finished.catch(() => {});
+  }
+
+  async function closeCard() {
+    const reader = dialog.current;
+    const sheet = paper.current;
+    const target = pocket.current;
+    if (!reader?.open || closing.current) return;
+    closing.current = true;
+    if (motionAllowed() && sheet && target) {
+      await opening.current?.finished.catch(() => {});
+      const tucked = pocketTransform(sheet, target);
+      reader.dataset.phase = "closing";
+      const fold = sheet.animate([
+        { transform: "none", opacity: 1 },
+        { transform: "scale(.86,.87) rotateX(9deg)", opacity: 1, offset: 0.32 },
+        { transform: tucked, opacity: 1, offset: 0.89 },
+        { transform: tucked, opacity: 0 },
+      ], { duration: 680, easing: "cubic-bezier(.42,0,.5,1)", fill: "forwards" });
+      await fold.finished.catch(() => {});
+      reader.close();
+      fold.cancel();
+    } else {
+      reader.close();
+    }
   }
 
   function restoreEnvelope() {
+    closing.current = false;
+    opening.current = null;
+    dialog.current?.removeAttribute("data-phase");
     setOpen(false);
     opener.current?.focus({ preventScroll: true });
     void wobble();
@@ -112,19 +171,22 @@ export function GreetingCard({ copy }: { copy: SiteCopy }) {
       <div className="greeting-envelope" ref={envelope} data-open={open}>
         <div className="envelope-back" aria-hidden="true" />
         <div className="envelope-flap" aria-hidden="true" />
-        <div className="envelope-front" aria-hidden="true" />
+        <div className="envelope-front" ref={pocket} aria-hidden="true" />
         <button ref={opener} className="envelope-seal" aria-haspopup="dialog" aria-expanded={open} aria-controls="christmas-card" type="button" onClick={openCard}>
           {copy.cardOpen}
         </button>
       </div>
-      <dialog id="christmas-card" ref={dialog} className="greeting-reader" aria-labelledby="card-title" onClose={restoreEnvelope}>
-        <article className="greeting-paper">
+      <dialog id="christmas-card" ref={dialog} className="greeting-reader" aria-labelledby="card-title" onClose={restoreEnvelope} onCancel={event => {
+        event.preventDefault();
+        void closeCard();
+      }}>
+        <article ref={paper} className="greeting-paper">
           <div className="greeting-paper-fold" aria-hidden="true" />
           <div className="greeting-paper-copy">
             <h2 id="card-title">{copy.cardTitle}</h2>
             <p>{copy.cardCopy}</p>
           </div>
-          <button type="button" className="greeting-reader-close" onClick={() => dialog.current?.close()}>{copy.cardClose}</button>
+          <button type="button" className="greeting-reader-close" onClick={closeCard}>{copy.cardClose}</button>
         </article>
       </dialog>
     </>

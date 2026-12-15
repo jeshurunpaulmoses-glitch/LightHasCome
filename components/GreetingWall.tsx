@@ -16,8 +16,6 @@ const english = {
   empty: "Be the first to share the joy of Christmas!",
   more: "View More Greetings",
   loading: "Loading greetings…",
-  retry: "Try loading again",
-  loadError: "We couldn't load the greetings. Please try again shortly.",
   success: "Your greeting has been shared. Merry Christmas!",
   rejected: "Please keep your greeting respectful, festive and appropriate for everyone.",
   limited: "You're sharing a lot of Christmas joy! Please try again in a little while.",
@@ -37,8 +35,6 @@ const tamil = {
   empty: "கிறிஸ்துமஸ் மகிழ்ச்சியை முதலில் பகிருங்கள்!",
   more: "மேலும் வாழ்த்துகளைப் பார்க்க",
   loading: "வாழ்த்துகள் ஏற்றப்படுகின்றன…",
-  retry: "மீண்டும் முயலுங்கள்",
-  loadError: "வாழ்த்துகளை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.",
   success: "உங்கள் வாழ்த்து பகிரப்பட்டது. இனிய கிறிஸ்துமஸ் வாழ்த்துகள்!",
   rejected: "அனைவருக்கும் ஏற்ற, மரியாதையான கிறிஸ்துமஸ் வாழ்த்தைப் பகிருங்கள்.",
   limited: "நீங்கள் நிறைய வாழ்த்துகளைப் பகிர்ந்துள்ளீர்கள்! சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.",
@@ -186,11 +182,10 @@ export default function GreetingWall({ useTamil }: { useTamil: boolean }) {
           {!loading && !loadError && !greetings.length && <p className="community-empty">{labels.empty}</p>}
           <div className="community-paging" role="status">
             {loading && <p>{labels.loading}</p>}
-            {loadError && <p>{labels.loadError}</p>}
           </div>
-          {(cursor || loadError) && (
+          {cursor && (
             <button type="button" className="chapter-link community-more" disabled={loading} onClick={loadMore}>
-              {loadError ? labels.retry : labels.more}
+              {labels.more}
             </button>
           )}
         </div>

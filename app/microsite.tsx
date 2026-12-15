@@ -26,7 +26,14 @@ export default function Microsite({ english, images }: {
     { id: "moments", label: copy.navMoments },
     { id: "pass-the-light", label: copy.navFinale },
   ];
-  const photos = [images.gallery1, images.gallery2, images.gallery3].filter(photo => photo.src);
+  const photos = [
+    images.gallery1,
+    images.gallery2,
+    images.gallery3,
+    images.gallery4,
+    images.gallery5,
+    images.gallery6,
+  ];
   return (
     <>
       <OpeningIntro copy={copy} />
@@ -84,15 +91,17 @@ export default function Microsite({ english, images }: {
         <section id="moments" className="chapter chapter-light gallery" aria-labelledby="gallery-heading" tabIndex={-1}>
           <div className="chapter-inner">
             <span id="moments-of-joy" className="legacy-anchor" aria-hidden="true" />
-            {photos.length ? (
-              <div className="gallery-photos">
-                {photos.map((photo, index) => (
-                  <figure key={index}><Image src={photo.src} alt={photo.alt} width={480} height={360} unoptimized /></figure>
-                ))}
-              </div>
-            ) : <figure className="gallery-frames" aria-hidden="true"><span /><span /><span /></figure>}
             <h2 id="gallery-heading">{copy.galleryTitle}</h2>
             <p>{copy.galleryCopy}</p>
+            <div className="gallery-photos">
+              {photos.map((photo, index) => (
+                <figure className="gallery-photo" key={index}>
+                  {photo.src ? (
+                    <Image src={photo.src} alt={photo.alt} width={480} height={360} sizes="(max-width: 45rem) 46vw, 30vw" unoptimized />
+                  ) : <span className="gallery-placeholder-art" aria-hidden="true" />}
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 

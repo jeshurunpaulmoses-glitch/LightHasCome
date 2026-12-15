@@ -255,25 +255,6 @@ body {
   border-radius: 50%;
 }
 
-.gallery-frames {
-  position: relative;
-  width: min(85%, 16rem);
-  height: 9rem;
-}
-
-.gallery-frames span {
-  position: absolute;
-  width: 45%;
-  aspect-ratio: 1.15;
-  border: 0.45rem solid var(--school-white);
-  background: linear-gradient(145deg, #a5aa8c, #d8c9a7);
-  box-shadow: 0 0 0 1px #37353640;
-}
-
-.gallery-frames span:nth-child(1) { inset: 5% auto auto 6%; rotate: -9deg; }
-.gallery-frames span:nth-child(2) { inset: 11% 7% auto auto; rotate: 9deg; }
-.gallery-frames span:nth-child(3) { inset: auto auto 2% 28%; rotate: -4deg; }
-
 .candle-panel {
   width: min(100%, 36rem);
   padding: clamp(1rem, 4vw, 2rem);

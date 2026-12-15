@@ -547,16 +547,82 @@ body:has(#pause-christmas-motion:checked) .winter-tree::after { animation: none;
 
 .gallery-photos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2vw, 1.25rem);
   width: 100%;
+  max-width: 66rem;
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
 }
-.gallery-photos figure {
-  padding: 0.4rem 0.4rem 1rem;
-  background: var(--snow);
-  box-shadow: 0 0.35rem 1.25rem #37353635;
+.gallery-photo {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0.4rem;
+  border: 1px solid #d9ad547a;
+  border-radius: 0.8rem;
+  background: linear-gradient(145deg, #fffdf7, #f5dfa8);
+  box-shadow: 0 0.4rem 1.3rem #07142624, inset 0 0 0 2px #fffdf7;
 }
-.gallery-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery-photos img,
+.gallery-placeholder-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.48rem;
+  object-fit: cover;
+}
+.gallery-placeholder-art {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 20%, #fff8d58c 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 31%, #fff8d5a6 0 1px, transparent 2px),
+    radial-gradient(circle at 62% 13%, #fff8d58c 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 80%, #d9ad544f, transparent 48%),
+    linear-gradient(155deg, #102544, #071426 65%, #123f36);
+}
+.gallery-photo:nth-child(3n + 2) .gallery-placeholder-art {
+  background:
+    radial-gradient(circle at 21% 25%, #fff8d58c 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 16%, #fff8d5a6 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 82%, #7b17285c, transparent 52%),
+    linear-gradient(155deg, #174c37, #071426 77%);
+}
+.gallery-photo:nth-child(3n) .gallery-placeholder-art {
+  background:
+    radial-gradient(circle at 32% 17%, #fff8d58c 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 30%, #fff8d5a6 0 1px, transparent 2px),
+    radial-gradient(ellipse at 55% 78%, #d9ad5459, transparent 48%),
+    linear-gradient(155deg, #7b1728, #102544 75%);
+}
+.gallery-placeholder-art::before {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: clamp(0.7rem, 2vw, 1.15rem);
+  aspect-ratio: 1;
+  content: "";
+  transform: translateX(-50%);
+  background: var(--champagne);
+  filter: drop-shadow(0 0 0.55rem #f5dfa8);
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+.gallery-placeholder-art::after {
+  position: absolute;
+  bottom: -3%;
+  left: 50%;
+  width: 24%;
+  height: 65%;
+  content: "";
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #103326, #236247 48%, #103326);
+  clip-path: polygon(50% 0, 63% 25%, 57% 25%, 76% 50%, 67% 50%, 91% 78%, 59% 78%, 59% 100%, 41% 100%, 41% 78%, 9% 78%, 33% 50%, 24% 50%, 43% 25%, 37% 25%);
+  filter: drop-shadow(0 0 0.35rem #d9ad5466);
+}
+@media (max-width: 48rem) {
+  .gallery-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .candle-scene::before {
   background:

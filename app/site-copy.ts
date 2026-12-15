@@ -102,6 +102,9 @@ export const imageFields = {
   gallery1: { label: "Gallery photo 1", src: "", alt: "" },
   gallery2: { label: "Gallery photo 2", src: "", alt: "" },
   gallery3: { label: "Gallery photo 3", src: "", alt: "" },
+  gallery4: { label: "Gallery photo 4", src: "", alt: "" },
+  gallery5: { label: "Gallery photo 5", src: "", alt: "" },
+  gallery6: { label: "Gallery photo 6", src: "", alt: "" },
 };
 
 export type ImageKey = keyof typeof imageFields;

@@ -82,7 +82,7 @@ body {
   column-gap: 0.5rem;
 }
 
-.site-footer a,
+.site-footer a:not(.school-logo, .school-identity),
 .chapter-link {
   display: inline-flex;
   min-height: 44px;
@@ -90,7 +90,7 @@ body {
 }
 
 .section-nav a,
-.site-footer a {
+.site-footer a:not(.school-logo, .school-identity) {
   padding-inline: 0.5rem;
   text-decoration: underline;
   text-underline-offset: 0.25em;

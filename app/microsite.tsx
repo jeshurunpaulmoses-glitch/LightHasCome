@@ -104,7 +104,9 @@ export default function Microsite({ english, images }: {
 
       <footer className="site-footer">
         <SchoolLogo image={images.logo} className="school-logo" />
-        <p className="school-identity"><strong>{copy.schoolName}</strong><br />{copy.motto}</p>
+        <a className="school-identity" href="https://www.anitamethodist.com/">
+          <strong>{copy.schoolName}</strong><br />{copy.motto}
+        </a>
         <a href="#home">{copy.backHome}</a>
       </footer>
     </>

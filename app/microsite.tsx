@@ -10,6 +10,7 @@ import { ChristmasRibbon, ChristmasSky } from "./christmas-sky";
 import OpeningIntro from "./opening-intro";
 import PassTheLight from "./pass-the-light";
 import { GospelAccordion } from "./gospel-accordion";
+import GreetingWall from "../components/GreetingWall";
 
 export default function Microsite({ english, images }: {
   english: SiteCopy;
@@ -98,6 +99,7 @@ export default function Microsite({ english, images }: {
         <section id="pass-the-light" className="chapter finale" aria-labelledby="finale-heading" tabIndex={-1}>
           <PassTheLight copy={copy} />
         </section>
+        <GreetingWall useTamil={tamil} />
       </main>
 
       <footer className="site-footer">

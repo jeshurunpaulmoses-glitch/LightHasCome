@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingExcludes: {
+    "/**": ["./data/**"],
+    "next-server": ["./data/**"],
+  },
   turbopack: {
     rules: {
       "*.css": {

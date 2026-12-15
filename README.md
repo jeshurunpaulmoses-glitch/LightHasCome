@@ -54,3 +54,22 @@ The editor lives at `/admin`. The public site uses its bundled content until a C
 5. Sign in at `/admin`, edit the copy or upload the logo, Nativity, or gallery pictures, then select **Publish changes**. Published media are public. Use only images cleared for publication.
 
 The upload limit is 3 MB per publish. Images use immutable URLs to avoid stale caches. Superseded uploads can be removed in the Supabase dashboard after confirming they are no longer in use.
+
+## Community greeting wall
+
+Run `npm run dev` to use the wall locally with the private, Git-ignored `data/` directory. Production requires a Node.js host with a durable local disk or a mounted persistent volume. Standard Vercel Functions lack a durable writable filesystem, so the wall returns a temporary-unavailable response there. The rest of the microsite is available independently of this storage.
+
+Set these environment variables for `npm run start` on the persistent host.
+
+- `GREETINGS_DATA_DIR` is the absolute path to the mounted private directory. Keep it outside static file roots and preserve it across deployments.
+- `GREETINGS_ORIGIN` is the site's canonical public origin, including scheme and any non-default port.
+- `GREETINGS_SECRET` is a stable random secret of at least 32 bytes. Generate it with `node -p "require('node:crypto').randomBytes(32).toString('hex')"` and keep it in the hosting environment.
+- `GREETINGS_TRUST_PROXY_HEADER` is optional. Set it to a header such as `x-real-ip` only if a trusted ingress removes incoming copies of that header, sets it to one validated client IP, and blocks direct access to the app. Until then, rate limiting uses the signed anonymous visitor cookie and a site-wide cap. With a trusted ingress configured, hashed shared-network limits also apply. No raw IP addresses are stored.
+
+Only approved greetings are saved to `greetings.json`. The server keeps a previous snapshot and up to seven rolling daily snapshots when greetings are published. Private abuse records expire on subsequent activity. For durable backups, snapshot the volume independently. At the 2,000-greeting limit, new submissions stop until an operator archives or removes records.
+
+A malformed primary file produces a temporary-unavailable response. To recover, stop every app process using the volume, copy the damaged file aside, validate the newest good backup, restore it as `greetings.json`, and restart. If an abrupt crash leaves an empty `.greetings.lock` directory, remove it only after stopping all writers. The filesystem must support atomic rename and exclusive directory creation. Keep primary files and backups outside any public file server.
+
+The English filter uses Obscenity. The Tamil, Tanglish, and spam dictionaries live in `filters/`. Uncertain submissions are declined and discarded. Rule-based moderation has limited context and cannot guarantee that every problematic message will be recognized. A site operator can remove approved entries by ID from the private JSON file while the app is stopped.
+
+Run `npm run build` followed by `node --test tests/greetings.integration.test.mjs` to exercise the API on an isolated volume in the ignored `data/` directory.

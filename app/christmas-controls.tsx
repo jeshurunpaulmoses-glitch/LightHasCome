@@ -220,9 +220,19 @@ export function GreetingCard({ copy }: { copy: SiteCopy }) {
       }}>
         <article ref={paper} className="greeting-paper">
           <div className="greeting-paper-fold" aria-hidden="true" />
-          <div className="greeting-paper-copy">
+          <div className="greeting-paper-copy" tabIndex={0}>
             <h2 id="card-title">{copy.cardTitle}</h2>
-            <p>{copy.cardCopy}</p>
+            <div className="greeting-letter">
+              {copy.cardCopy.trim().split(/\n\s*\n/).map((paragraph, index) => {
+                const quotation = paragraph.match(/^(["“].*["”])\s+(– .+)$/);
+                return quotation ? (
+                  <blockquote key={index}>
+                    <p>{quotation[1]}</p>
+                    <cite>{quotation[2]}</cite>
+                  </blockquote>
+                ) : <p key={index}>{paragraph}</p>;
+              })}
+            </div>
           </div>
           <button type="button" className="greeting-reader-close" onClick={closeCard}>{copy.cardClose}</button>
         </article>

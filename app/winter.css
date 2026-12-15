@@ -717,6 +717,7 @@ body:has(#pause-christmas-motion:checked) .candle-panel :is(.candle-flame, .cand
 
 html:has(.greeting-reader[open]) { overflow: hidden; }
 .greeting-reader {
+  --reader-inset: clamp(0.5rem, 2vw, 2rem);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -724,7 +725,7 @@ html:has(.greeting-reader[open]) { overflow: hidden; }
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: clamp(0.5rem, 2vw, 2rem);
+  padding: var(--reader-inset);
   color: var(--burgundy);
   background: transparent;
   perspective: 75rem;
@@ -737,10 +738,11 @@ html:has(.greeting-reader[open]) { overflow: hidden; }
   position: relative;
   isolation: isolate;
   display: grid;
-  place-items: center;
-  width: min(100%, 70rem);
-  min-height: min(82dvh, 46rem);
-  padding: 5rem clamp(1rem, 5vw, 4rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  width: min(100%, 42rem);
+  max-height: calc(100dvh - var(--reader-inset) - var(--reader-inset));
+  padding: clamp(1.25rem, 4vw, 2.75rem);
   overflow-wrap: anywhere;
   border: 1px solid var(--gold);
   border-radius: 0.55rem;
@@ -759,12 +761,45 @@ html:has(.greeting-reader[open]) { overflow: hidden; }
 .greeting-reader[data-phase="closing"] .greeting-paper-fold { animation: paper-refold 680ms ease-in both; }
 .greeting-reader[data-phase="closing"] .greeting-paper-copy,
 .greeting-reader[data-phase="closing"] .greeting-reader-close { animation: card-ink-fold 680ms both; }
-.greeting-paper-copy { display: grid; justify-items: center; gap: 1.25rem; }
-.greeting-paper-copy h2 { color: var(--burgundy); font-size: clamp(2.4rem, 8vw, 6.5rem); }
-.greeting-paper-copy p { color: var(--evergreen); }
+.greeting-paper-copy {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  padding-inline: clamp(0.15rem, 1vw, 0.5rem);
+}
+.greeting-paper-copy:focus-visible { outline-offset: -3px; }
+.greeting-paper-copy h2 {
+  margin-block-end: clamp(0.7rem, 2vw, 1.25rem);
+  color: var(--burgundy);
+  font-size: clamp(1.9rem, 6vw, 3.6rem);
+  text-align: center;
+}
+.greeting-letter {
+  display: grid;
+  gap: clamp(0.65rem, 1.8vw, 1rem);
+  width: min(100%, 53ch);
+  margin-inline: auto;
+  color: var(--evergreen);
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+  line-height: 1.55;
+  text-align: start;
+}
+.greeting-letter p { max-width: none; font-size: inherit; white-space: pre-line; }
+.greeting-letter > p:first-child, .greeting-letter > p:last-child { font-weight: 650; }
+.greeting-letter blockquote {
+  padding: 0.45rem 0.75rem;
+  border-inline-start: 2px solid var(--gold);
+  background: #d9ad5420;
+}
+.greeting-letter blockquote cite {
+  display: block;
+  margin-block-start: 0.25rem;
+  color: var(--burgundy);
+  font: 600 0.9em var(--font-body), Arial, sans-serif;
+}
 .greeting-reader-close {
-  position: absolute;
-  inset: auto 1.25rem 1.25rem auto;
+  justify-self: end;
   min-height: 44px;
   padding-inline: 1rem;
   border-radius: 2rem;

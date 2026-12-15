@@ -58,7 +58,15 @@ export const contentGroups = {
     greetingTitle: "Because He came, we celebrate.",
     greetingCopy: "Merry Christmas from our school family to yours.",
     cardTitle: "Merry Christmas",
-    cardCopy: "From our school family to yours.",
+    cardCopy: `Dear AMSters and Families,
+
+Let this Christmas bring more love into our homes, more kindness into our lives and more hope into our hearts.
+
+"For unto you is born this day… a Saviour, who is Christ the Lord." – Luke 2:11
+
+May the joy of Christ fill your homes, His peace guard your hearts and His blessings lead you throughout the coming year.
+
+Wishing you all a Christ-filled Christmas!`,
     cardOpen: "Open card",
     cardClose: "Close card",
     galleryTitle: "Moments of Joy",

@@ -44,6 +44,14 @@ html:has(.opening-intro[open]) { overflow: hidden; }
   transform-origin: center var(--star-height);
 }
 
+.opening-cover {
+  position: fixed;
+  z-index: 1000;
+}
+
+.opening-cover[hidden],
+html:has(.opening-no-js) .opening-cover { display: none; }
+
 .opening-dust {
   inset: -1rem;
   background:
@@ -188,5 +196,6 @@ html:has(.opening-intro[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .opening-cover { display: none; }
   .opening-intro *, .opening-skip { animation: none !important; transition: none; }
 }

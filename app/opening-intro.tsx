@@ -9,6 +9,7 @@ const transitionDuration = 2700;
 
 export default function OpeningIntro({ copy }: { copy: SiteCopy }) {
   const intro = useRef<HTMLDialogElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
 
   const beginTransition = useCallback(() => {
@@ -37,9 +38,11 @@ export default function OpeningIntro({ copy }: { copy: SiteCopy }) {
         history.replaceState(history.state, "", window.location.pathname + window.location.search);
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      if (motion.matches || window.location.hash) return;
-      dialog.showModal();
-      timer.current = window.setTimeout(beginTransition, idleDuration);
+      if (!motion.matches && !window.location.hash) {
+        dialog.showModal();
+        timer.current = window.setTimeout(beginTransition, idleDuration);
+      }
+      if (cover.current) cover.current.hidden = true;
     });
 
     function stopForReducedMotion(event: MediaQueryListEvent) {
@@ -63,26 +66,30 @@ export default function OpeningIntro({ copy }: { copy: SiteCopy }) {
   }
 
   return (
-    <dialog ref={intro} className="opening-intro" aria-label={copy.introLabel} onClose={revealPage}>
-      <div className="opening-scene" aria-hidden="true">
-        <div className="opening-nebula" />
-        <div className="opening-dust" />
-        <div className="opening-light" />
-        <div className="opening-star-plate" />
-      </div>
-      <button type="button" className="opening-skip" onClick={() => intro.current?.close()}>
-        <span id="opening-skip-label">{copy.skipIntro}</span>
-      </button>
-      <button type="button" className="opening-star-trigger" aria-labelledby="opening-skip-label" onClick={beginTransition} />
-      <div className="opening-content">
-        <div className="opening-copy">
-          <p hidden>{copy.introOpening}</p>
-          <div className="opening-title">
-            <p hidden>{copy.introReveal}</p>
-            <strong>{copy.title}</strong>
+    <>
+      <div className="opening-cover opening-nebula" ref={cover} aria-hidden="true" />
+      <noscript><span className="opening-no-js" hidden /></noscript>
+      <dialog ref={intro} className="opening-intro" aria-label={copy.introLabel} onClose={revealPage}>
+        <div className="opening-scene" aria-hidden="true">
+          <div className="opening-nebula" />
+          <div className="opening-dust" />
+          <div className="opening-light" />
+          <div className="opening-star-plate" />
+        </div>
+        <button type="button" className="opening-skip" onClick={() => intro.current?.close()}>
+          <span id="opening-skip-label">{copy.skipIntro}</span>
+        </button>
+        <button type="button" className="opening-star-trigger" aria-labelledby="opening-skip-label" onClick={beginTransition} />
+        <div className="opening-content">
+          <div className="opening-copy">
+            <p hidden>{copy.introOpening}</p>
+            <div className="opening-title">
+              <p hidden>{copy.introReveal}</p>
+              <strong>{copy.title}</strong>
+            </div>
           </div>
         </div>
-      </div>
-    </dialog>
+      </dialog>
+    </>
   );
 }

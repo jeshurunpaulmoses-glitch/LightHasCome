@@ -97,8 +97,8 @@ export type SiteCopy = Record<CopyKey, string>;
 export const defaultCopy = Object.assign({}, ...Object.values(contentGroups)) as SiteCopy;
 
 export const imageFields = {
-  logo: { label: "School logo", src: "/anita-methodist-logo-v2.png", alt: "Anita Methodist School · Lead Kindly Light" },
-  nativity: { label: "Nativity", src: "/christmas-hero-isaiah-9-6.png", alt: "A radiant Star of Bethlehem shines above a manger, with the words ‘For unto us a child is born,’ Isaiah 9:6." },
+  logo: { label: "School logo", src: "/anita-methodist-logo-v2.webp", alt: "Anita Methodist School · Lead Kindly Light" },
+  nativity: { label: "Nativity", src: "/christmas-hero-isaiah-9-6.webp", alt: "A radiant Star of Bethlehem shines above a manger, with the words ‘For unto us a child is born,’ Isaiah 9:6." },
   gallery1: { label: "Gallery photo 1", src: "/gallery/gallery-01.webp", alt: "Students in costume perform a nativity scene beneath a Christmas celebration backdrop." },
   gallery2: { label: "Gallery photo 2", src: "/gallery/gallery-02.webp", alt: "A wide view of the school Christmas pageant, with students in costume and a nativity stable." },
   gallery3: { label: "Gallery photo 3", src: "/gallery/gallery-03.webp", alt: "Students in Santa hats gather together in their school hallway." },

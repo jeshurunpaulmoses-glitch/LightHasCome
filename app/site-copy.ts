@@ -99,12 +99,12 @@ export const defaultCopy = Object.assign({}, ...Object.values(contentGroups)) as
 export const imageFields = {
   logo: { label: "School logo", src: "/anita-methodist-logo-v2.png", alt: "Anita Methodist School · Lead Kindly Light" },
   nativity: { label: "Nativity", src: "/christmas-hero-isaiah-9-6.png", alt: "A radiant Star of Bethlehem shines above a manger, with the words ‘For unto us a child is born,’ Isaiah 9:6." },
-  gallery1: { label: "Gallery photo 1", src: "", alt: "" },
-  gallery2: { label: "Gallery photo 2", src: "", alt: "" },
-  gallery3: { label: "Gallery photo 3", src: "", alt: "" },
-  gallery4: { label: "Gallery photo 4", src: "", alt: "" },
-  gallery5: { label: "Gallery photo 5", src: "", alt: "" },
-  gallery6: { label: "Gallery photo 6", src: "", alt: "" },
+  gallery1: { label: "Gallery photo 1", src: "/gallery/gallery-01.webp", alt: "Students in costume perform a nativity scene beneath a Christmas celebration backdrop." },
+  gallery2: { label: "Gallery photo 2", src: "/gallery/gallery-02.webp", alt: "A wide view of the school Christmas pageant, with students in costume and a nativity stable." },
+  gallery3: { label: "Gallery photo 3", src: "/gallery/gallery-03.webp", alt: "Students in Santa hats gather together in their school hallway." },
+  gallery4: { label: "Gallery photo 4", src: "/gallery/gallery-04.webp", alt: "Santa visits a classroom as students play music and celebrate Christmas." },
+  gallery5: { label: "Gallery photo 5", src: "/gallery/gallery-05.webp", alt: "Students and teachers sing Christmas carols together." },
+  gallery6: { label: "Gallery photo 6", src: "/gallery/gallery-06.webp", alt: "Santa greets students during a classroom Christmas celebration." },
 };
 
 export type ImageKey = keyof typeof imageFields;

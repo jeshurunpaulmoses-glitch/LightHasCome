@@ -94,8 +94,8 @@ html:has(.opening-no-js) .opening-cover { display: none; }
   cursor: pointer;
 }
 
-.opening-star-trigger:focus-visible,
-.opening-skip:focus-visible { outline-color: #c8e0ff; }
+.opening-star-trigger:focus-visible { outline-color: #c8e0ff; }
+.opening-intro .opening-skip:focus { outline: none; text-underline-offset: .25em; }
 
 .opening-content {
   position: absolute;
@@ -116,6 +116,8 @@ html:has(.opening-no-js) .opening-cover { display: none; }
   font-size: clamp(2.35rem, 8.5vw, 6.5rem);
   font-weight: 700;
   line-height: 1.03;
+  padding-block: .24em;
+  margin-block: -.24em;
   text-wrap: balance;
   color: #edf6ff;
   background-image:

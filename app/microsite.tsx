@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import Gallery from "./gallery";
+import { useCallback, useEffect, useState } from "react";
 import { imageFields, type ContentImage, type ImageKey, type SiteCopy } from "./site-copy";
 import { tamilCopy } from "./tamil-copy";
 import { SchoolLogo } from "./school-logo";
@@ -16,6 +17,8 @@ export default function Microsite({ english, images }: {
   english: SiteCopy;
   images: Record<ImageKey, ContentImage>;
 }) {
+  const [ready, setReady] = useState(false);
+  const finishIntro = useCallback(() => setReady(true), []);
   const [tamil, setTamil] = useState(false);
   const copy = tamil ? tamilCopy : english;
   useEffect(() => { document.documentElement.lang = tamil ? "ta" : "en"; }, [tamil]);
@@ -36,10 +39,10 @@ export default function Microsite({ english, images }: {
   ];
   return (
     <>
-      <OpeningIntro copy={copy} />
+      <OpeningIntro onComplete={finishIntro} copy={copy} />
       <ChristmasSky />
       <a className="skip-link" href="#main-content">{copy.skipContent}</a>
-      <FloatingControls copy={copy} sections={sections} tamil={tamil} toggleLanguage={() => setTamil(value => !value)} />
+      <FloatingControls ready={ready} copy={copy} sections={sections} tamil={tamil} toggleLanguage={() => setTamil(value => !value)} />
 
       <main id="main-content" tabIndex={-1}>
         <section id="home" className="chapter hero" aria-labelledby="hero-heading" tabIndex={-1}>
@@ -93,15 +96,7 @@ export default function Microsite({ english, images }: {
             <span id="moments-of-joy" className="legacy-anchor" aria-hidden="true" />
             <h2 id="gallery-heading">{copy.galleryTitle}</h2>
             <p>{copy.galleryCopy}</p>
-            <div className="gallery-photos">
-              {photos.map((photo, index) => (
-                <figure className="gallery-photo" key={index}>
-                  {photo.src ? (
-                    <Image src={photo.src} alt={photo.alt} width={480} height={360} sizes="(max-width: 45rem) 46vw, 30vw" unoptimized />
-                  ) : <span className="gallery-placeholder-art" aria-hidden="true" />}
-                </figure>
-              ))}
-            </div>
+            <Gallery photos={photos} tamil={tamil} title={copy.galleryTitle} />
           </div>
         </section>
 

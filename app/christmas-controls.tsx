@@ -19,7 +19,8 @@ function animateMenuIcon(summary: HTMLElement, peak: string, duration: number) {
   ], { duration, easing: "ease-in-out" });
 }
 
-export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
+export function FloatingControls({ ready, copy, sections, tamil, toggleLanguage }: {
+  ready: boolean;
   copy: SiteCopy;
   sections: { id: string; label: string }[];
   tamil: boolean;
@@ -28,18 +29,18 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
   const audio = useRef<HTMLAudioElement>(null);
   const explore = useRef<HTMLDetailsElement>(null);
   const settings = useRef<HTMLDetailsElement>(null);
-  const [muted, setMuted] = useState(false);
+  const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const player = audio.current;
-    if (!player) return;
+    if (!ready || !player) return;
     const activationEvents = ["pointerup", "click", "keydown"] as const;
     function stopRetrying() {
       for (const event of activationEvents) window.removeEventListener(event, retryOnActivation);
     }
     function retryOnActivation(event: Event) {
-      if (!event.isTrusted || navigator.userActivation?.isActive === false) return;
+      if (!event.isTrusted || pausedByUser.current) return;
       if (player?.paused) void player.play().catch(() => {});
     }
 
@@ -54,17 +55,14 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
       stopRetrying();
       player.removeEventListener("playing", stopRetrying);
     };
-  }, []);
+  }, [ready]);
 
   function toggleMusic() {
     const player = audio.current;
     if (!player) return;
-    if (player.paused && !playing) {
-      void player.play().catch(() => {});
-      return;
-    }
-    player.muted = !player.muted;
-    setMuted(player.muted);
+    pausedByUser.current = !player.paused;
+    if (player.paused) void player.play().catch(() => {});
+    else player.pause();
   }
 
   return (
@@ -76,7 +74,7 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
         menu.querySelector("summary")?.focus();
       }
     }}>
-      <audio ref={audio} src={source} autoPlay loop preload="auto"
+      <audio ref={audio} src={source} loop preload="auto"
         onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <nav aria-label={copy.navigation}>
         <details ref={explore} name="christmas-tools" className="chapter-menu floating-menu">
@@ -98,7 +96,9 @@ export function FloatingControls({ copy, sections, tamil, toggleLanguage }: {
         </summary>
         <ul className="section-nav settings-list">
           <li><label className="winter-control"><input type="checkbox" id="pause-christmas-motion" />{copy.pauseEffects}</label></li>
-          <li><button className="winter-control" type="button" onClick={toggleMusic}>{!playing ? copy.musicPlay : muted ? copy.musicUnmute : copy.musicMute}</button></li>
+          <li><button className="winter-control" type="button" onClick={toggleMusic}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d={playing ? "M3 2h4v12H3zm6 0h4v12H9z" : "M4 2v12l10-6z"} /></svg>
+            {playing ? copy.musicMute : copy.musicPlay}</button></li>
           <li><button className="winter-control" type="button" onClick={toggleLanguage}>{tamil ? "Translate page – English" : "Translate page – Tamil"}</button></li>
         </ul>
       </details>
@@ -149,6 +149,7 @@ export function GreetingCard({ copy }: { copy: SiteCopy }) {
     const target = pocket.current;
     if (!reader || !sheet || !target) return;
     reader.showModal();
+    reader.querySelector("button")?.focus({ preventScroll: true });
     if (prefersReducedMotion()) {
       opening.current = sheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
       return;

@@ -836,7 +836,7 @@ html:has(.greeting-reader[open]) { overflow: hidden; }
   scrollbar-gutter: stable both-edges;
   padding-inline: clamp(0.15rem, 1vw, 0.5rem);
 }
-.greeting-paper-copy:focus-visible { outline-offset: -3px; }
+.greeting-paper-copy:focus-visible { outline: none; box-shadow: inset 3px 0 var(--gold); }
 .greeting-paper-copy h2 {
   margin-block-end: clamp(0.7rem, 2vw, 1.25rem);
   color: var(--burgundy);

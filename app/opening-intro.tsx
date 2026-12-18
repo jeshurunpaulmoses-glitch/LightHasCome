@@ -7,7 +7,7 @@ import "./opening-intro.css";
 const idleDuration = 1500;
 const transitionDuration = 2700;
 
-export default function OpeningIntro({ copy }: { copy: SiteCopy }) {
+export default function OpeningIntro({ copy, onComplete }: { copy: SiteCopy; onComplete: () => void }) {
   const intro = useRef<HTMLDialogElement>(null);
   const cover = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -41,7 +41,7 @@ export default function OpeningIntro({ copy }: { copy: SiteCopy }) {
       if (!motion.matches && !window.location.hash) {
         dialog.showModal();
         timer.current = window.setTimeout(beginTransition, idleDuration);
-      }
+      } else onComplete();
       if (cover.current) cover.current.hidden = true;
     });
 
@@ -55,9 +55,10 @@ export default function OpeningIntro({ copy }: { copy: SiteCopy }) {
       window.clearTimeout(timer.current);
       motion.removeEventListener("change", stopForReducedMotion);
     };
-  }, [beginTransition]);
+  }, [beginTransition, onComplete]);
 
   function revealPage() {
+    onComplete();
     window.clearTimeout(timer.current);
     intro.current?.removeAttribute("data-transition");
     const home = document.getElementById("home");

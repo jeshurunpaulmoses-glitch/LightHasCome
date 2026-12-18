@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Gallery from "./gallery";
 import { useCallback, useEffect, useState } from "react";
-import { imageFields, type ContentImage, type ImageKey, type SiteCopy } from "./site-copy";
+import { type ContentImage, type ImageKey, type SiteCopy } from "./site-copy";
 import { tamilCopy } from "./tamil-copy";
 import { SchoolLogo } from "./school-logo";
 import { GreetingCard, FloatingControls } from "./christmas-controls";
@@ -51,12 +51,12 @@ export default function Microsite({ english, images }: {
             <span id="christmas" className="legacy-anchor" aria-hidden="true" />
             <SchoolLogo image={images.logo} className="hero-school-logo" />
             <h1 id="hero-heading">{copy.title}</h1>
-            <p>{copy.tagline}</p>
             <cite>{copy.heroScripture}</cite>
+            <p>{copy.tagline}</p>
             <figure className="nativity-scene">
               <Image
-                src={images.nativity.src}
-                alt={tamil && images.nativity.src === imageFields.nativity.src ? "ஒரு பொன்னிற நட்சத்திரம் தீவனத் தொட்டியின் மேல் ஒளிர்கிறது. அருகில் ‘நமக்கு ஒரு குழந்தை பிறந்திருக்கிறார்’ என்று எழுதப்பட்டுள்ளது. ஏசாயா 9:6–7." : images.nativity.alt}
+                src={tamil ? "/hero-ta.webp" : images.nativity.src}
+                alt={tamil ? "தீவனத் தொட்டியின் மேல் ஒளிரும் நட்சத்திரம். நமக்கு ஒரு பாலகன் பிறந்தார்; நமக்கு ஒரு குமாரன் கொடுக்கப்பட்டார். ஏசாயா 9:6." : images.nativity.alt}
                 width={900}
                 height={600}
                 sizes="(max-width: 700px) 94vw, 880px"
@@ -101,7 +101,7 @@ export default function Microsite({ english, images }: {
         </section>
 
         <section id="pass-the-light" className="chapter finale" aria-labelledby="finale-heading" tabIndex={-1}>
-          <PassTheLight copy={copy} />
+          <PassTheLight copy={copy} tamil={tamil} />
         </section>
         <GreetingWall useTamil={tamil} />
       </main>

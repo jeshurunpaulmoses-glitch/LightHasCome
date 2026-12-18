@@ -9,7 +9,7 @@ function greetingUrl() {
   return new URL("/", window.location.origin).href;
 }
 
-export default function PassTheLight({ copy }: { copy: SiteCopy }) {
+export default function PassTheLight({ copy, tamil }: { copy: SiteCopy; tamil: boolean }) {
   const [phase, setPhase] = useState<"unlit" | "lit" | "extinguished">("unlit");
   const lit = phase === "lit";
   const [status, setStatus] = useState("");
@@ -59,8 +59,8 @@ export default function PassTheLight({ copy }: { copy: SiteCopy }) {
         </div>
         <div className="candle-artwork" aria-hidden={!lit}>
           <Image
-            src="/light-shines-in-darkness.webp"
-            alt="The light shines in the darkness. John 1:5."
+            src={tamil ? "/light-ta.webp" : "/light-shines-in-darkness.webp"}
+            alt={tamil ? "ஒளி இருளிலே பிரகாசிக்கிறது. யோவான் 1:5." : "The light shines in the darkness. John 1:5."}
             width={960}
             height={480}
             unoptimized

@@ -39,7 +39,7 @@ export default function Gallery({ photos, tamil, title }: {
                 setIndex(available.indexOf(photo));
                 dialog.current?.showModal();
               }}>
-                <Image src={photo.src} alt={photo.alt} width={480} height={360} unoptimized />
+                <Image src={/^\/gallery\/gallery-0[1-6]\.webp$/.test(photo.src) ? "/compact" + photo.src : photo.src} fetchPriority="low" alt={photo.alt} width={480} height={360} unoptimized />
               </button>
             ) : <span className="gallery-placeholder-art" aria-hidden="true" />}
           </figure>

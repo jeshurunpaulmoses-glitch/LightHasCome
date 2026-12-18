@@ -3,7 +3,7 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 import type { SiteCopy } from "./site-copy";
 
-const source = process.env.NEXT_PUBLIC_CHRISTMAS_AUDIO_URL || "/site-music.wav";
+const source = process.env.NEXT_PUBLIC_CHRISTMAS_AUDIO_URL || "/site-music.mp3";
 
 function animateMenuIcon(summary: HTMLElement, peak: string, duration: number) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||

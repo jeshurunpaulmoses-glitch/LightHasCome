@@ -899,3 +899,8 @@ html:has(.greeting-reader[open]) { overflow: hidden; }
   .greeting-reader[open]::backdrop,
   .greeting-reader[open] :is(.greeting-paper-fold, .greeting-paper-copy, .greeting-reader-close) { animation: none; }
 }
+
+@media (max-width: 540px) {
+  .sleigh-art { background-image: url("/compact/sleigh.webp"); }
+  .winter-tree { background-image: url("/compact/christmas-tree.webp"); }
+}

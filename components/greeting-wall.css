@@ -70,7 +70,6 @@
 .community-entry {
   display: grid;
   grid-template-rows: 1fr;
-  animation: community-expand 300ms ease-out both;
 }
 .community-entry-content { min-height: 0; overflow: hidden; }
 .community-entry article {
@@ -86,7 +85,6 @@
 .community-more:hover { background: var(--gold); color: var(--midnight); }
 @media (min-width: 45rem) { .community-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @keyframes community-spin { to { transform: rotate(360deg); } }
-@keyframes community-expand { from { grid-template-rows: 0fr; } }
 @keyframes community-reveal {
   from { opacity: 0; transform: translateY(0.4rem); }
   to { opacity: 1; transform: none; }

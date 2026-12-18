@@ -35,6 +35,7 @@ export default function Microsite({ english, images }: {
     { id: "moments", label: copy.navMoments },
     { id: "pass-the-light", label: copy.navFinale },
   ];
+  const hero = tamil ? "/hero-ta.webp" : images.nativity.src;
   const photos = [
     images.gallery1,
     images.gallery2,
@@ -60,15 +61,21 @@ export default function Microsite({ english, images }: {
             <cite>{copy.heroScripture}</cite>
             <p>{copy.tagline}</p>
             <figure className="nativity-scene">
-              <Image
-                src={tamil ? "/hero-ta.webp" : images.nativity.src}
-                alt={tamil ? "தீவனத் தொட்டியின் மேல் ஒளிரும் நட்சத்திரம். நமக்கு ஒரு பாலகன் பிறந்தார்; நமக்கு ஒரு குமாரன் கொடுக்கப்பட்டார். ஏசாயா 9:6." : images.nativity.alt}
-                width={900}
-                height={600}
-                sizes="(max-width: 700px) 94vw, 880px"
-                loading="eager"
-                unoptimized
-              />
+              <picture>
+                {(tamil || hero === "/christmas-hero-isaiah-9-6.webp") && (
+                  <source media="(max-width: 540px) and (max-resolution: 2dppx)" srcSet={"/compact" + hero} />
+                )}
+                <Image
+                  src={hero}
+                  alt={tamil ? "தீவனத் தொட்டியின் மேல் ஒளிரும் நட்சத்திரம். நமக்கு ஒரு பாலகன் பிறந்தார்; நமக்கு ஒரு குமாரன் கொடுக்கப்பட்டார். ஏசாயா 9:6." : images.nativity.alt}
+                  width={900}
+                  height={600}
+                  sizes="(max-width: 700px) 94vw, 880px"
+                  fetchPriority="high"
+                  loading="eager"
+                  unoptimized
+                />
+              </picture>
             </figure>
             <a className="chapter-link" href="#good-news">
               {copy.heroLink} <span aria-hidden="true">↓</span>

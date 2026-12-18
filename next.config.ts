@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    inlineCss: true,
     serverActions: { bodySizeLimit: "4mb" },
   },
   cacheComponents: true,

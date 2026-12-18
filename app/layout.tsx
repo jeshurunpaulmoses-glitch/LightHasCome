@@ -9,6 +9,10 @@ const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", pr
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${headings.variable} ${body.variable} ${tamil.variable}`}>
+      <head>
+        <link rel="preload" href="/intro-nebula.webp" as="image" />
+        <link rel="preload" href="/intro-star.webp" as="image" />
+      </head>
       <body>{children}</body>
     </html>
   );

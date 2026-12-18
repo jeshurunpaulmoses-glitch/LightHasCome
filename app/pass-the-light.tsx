@@ -59,10 +59,11 @@ export default function PassTheLight({ copy, tamil }: { copy: SiteCopy; tamil: b
         </div>
         <div className="candle-artwork" aria-hidden={!lit}>
           <Image
-            src={tamil ? "/light-ta.webp" : "/light-shines-in-darkness.webp"}
+            src={tamil ? "/compact/light-ta.webp" : "/compact/light-shines-in-darkness.webp"}
             alt={tamil ? "ஒளி இருளிலே பிரகாசிக்கிறது. யோவான் 1:5." : "The light shines in the darkness. John 1:5."}
-            width={960}
-            height={480}
+            fetchPriority="low"
+            width={400}
+            height={200}
             unoptimized
           />
           <span className="candle-glint candle-glint-left" aria-hidden="true" />

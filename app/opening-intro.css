@@ -141,15 +141,16 @@ html:has(.opening-no-js) .opening-cover { display: none; }
   justify-content: center;
   min-height: 44px;
   padding-inline: 0.6rem;
-  color: #c8d4e7;
+  color: #fff;
+  opacity: .83;
   text-shadow: 0 1px 4px #000, 0 0 8px #000;
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
-  transition: color 160ms ease;
+  transition: opacity 160ms ease;
 }
 
-.opening-skip:hover, .opening-skip:focus-visible { color: #fff; text-decoration: underline; }
+.opening-skip:hover, .opening-skip:focus-visible { opacity: 1; text-decoration: underline; }
 
 .opening-intro[data-transition="active"] .opening-title { animation: intro-title var(--transition-duration) ease both; }
 .opening-intro[data-transition="active"] .opening-title strong { animation: intro-diamond-glint var(--transition-duration) linear both; }

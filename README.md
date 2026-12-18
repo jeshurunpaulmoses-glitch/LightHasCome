@@ -57,7 +57,7 @@ The upload limit is 3 MB per publish. Images use immutable URLs to avoid stale c
 
 ## Community greeting wall
 
-Run `npm run dev` to use the wall locally with the private, Git-ignored `data/` directory. Production requires a Node.js host with a durable local disk or a mounted persistent volume. Standard Vercel Functions lack a durable writable filesystem, so the wall returns a temporary-unavailable response there. The rest of the microsite is available independently of this storage.
+Run `npm run dev` to use the wall locally with the private, Git-ignored `data/` directory. On Vercel, attach a private Blob store to production (BLOB_READ_WRITE_TOKEN) and configure GREETINGS_SECRET and GREETINGS_ORIGIN. The private wall/state.json holds approved greetings and rate records with conditional writes. Seven rotating snapshots capture greetings on active days. Other production hosts require a persistent volume. Visitors can make two attempts per rolling minute, five per hour and ten per day.
 
 Set these environment variables for `npm run start` on the persistent host.
 

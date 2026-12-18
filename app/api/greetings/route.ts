@@ -78,7 +78,9 @@ export async function POST(request: NextRequest) {
   try {
     const configuredOrigin = process.env.GREETINGS_ORIGIN;
     if (!configuredOrigin && process.env.NODE_ENV === "production") return reply({ error: "unavailable" }, 503);
-    const expectedOrigin = configuredOrigin ? new URL(configuredOrigin).origin : request.nextUrl.origin;
+    const legacy = "https://lighthascome1020.vercel.app";
+    const expectedOrigin = configuredOrigin === "https://amsgreets.vercel.app" && origin === legacy
+      ? legacy : configuredOrigin ? new URL(configuredOrigin).origin : request.nextUrl.origin;
     const site = request.headers.get("sec-fetch-site");
     if (origin !== expectedOrigin || (site && site !== "same-origin")) return reply({ error: "rejected" }, 403);
 

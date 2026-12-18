@@ -1,5 +1,6 @@
 import "server-only";
 
+import { currentWall } from "./blob-wall";
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { isIP } from "node:net";
 import { join } from "node:path";
@@ -12,7 +13,7 @@ const minute = 60_000;
 const hour = 60 * minute;
 const day = 24 * hour;
 const policies = {
-  visitor: [[minute, 1], [hour, 5], [day, 10]],
+  visitor: [[minute, 2], [hour, 5], [day, 10]],
   network: [[minute, 30], [hour, 150], [day, 600]],
   wall: [[minute, 100], [hour, 450], [day, 1500]],
 } as const;
@@ -30,8 +31,15 @@ function digest(secret: string, purpose: string, value: string) {
 
 const rateFile = (directory: string) => join(directory, "rate-limits.json");
 
+async function saveRates(directory: string, state: z.infer<typeof rates>) {
+  const wall = currentWall();
+  if (wall) wall.rates = state;
+  else await atomicWrite(rateFile(directory), state);
+}
+
 async function readRates(directory: string, now: number) {
-  const state = await readPrivateJson(rateFile(directory), rates, { attempts: {}, fingerprints: [] });
+  const wall = currentWall();
+  const state = wall ? rates.parse(wall.rates) : await readPrivateJson(rateFile(directory), rates, { attempts: {}, fingerprints: [] });
   for (const [key, timestamps] of Object.entries(state.attempts)) {
     const retained = timestamps.filter(time => time > now - day);
     if (retained.length) state.attempts[key] = retained;
@@ -111,7 +119,7 @@ export async function reserveAttempt(directory: string, request: Request, cookie
     }
     if (!retryAfter) {
       for (const [key] of buckets) (state.attempts[key] ??= []).push(now);
-      await atomicWrite(rateFile(directory), state);
+      await saveRates(directory, state);
     }
     return { ...identity, secret, retryAfter };
   });
@@ -146,13 +154,13 @@ export async function publishIfDistinct(
 
     const previous = [...state.fingerprints];
     state.fingerprints.push({ visitor: identity.visitor, hash, shingles, time: now });
-    await atomicWrite(rateFile(directory), state);
+    await saveRates(directory, state);
     try {
       await publish();
       return true;
     } catch (error) {
       state.fingerprints = previous;
-      await atomicWrite(rateFile(directory), state).catch(() => {});
+      await saveRates(directory, state).catch(() => {});
       throw error;
     }
   });

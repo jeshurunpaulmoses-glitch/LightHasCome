@@ -1,5 +1,6 @@
 import "server-only";
 
+import { blobDirectory, blobGreetings, currentWall, updateWall } from "./blob-wall";
 import { randomUUID } from "node:crypto";
 import { mkdir, open, readFile, realpath, rename, rm, rmdir, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -19,6 +20,7 @@ function within(parent: string, path: string) {
 }
 
 export async function storageDirectory() {
+  if (process.env.VERCEL && process.env.BLOB_READ_WRITE_TOKEN) return blobDirectory;
   const configured = process.env.GREETINGS_DATA_DIR;
   if (process.env.VERCEL || (process.env.NODE_ENV === "production" && !configured)) {
     throw new StorageUnavailable("A persistent greeting volume is required.");
@@ -76,6 +78,7 @@ export async function atomicWrite(path: string, value: unknown) {
 
 // Serialize writers across requests and Node processes on the same local volume.
 export async function withStorageLock<T>(directory: string, action: () => Promise<T>): Promise<T> {
+  if (directory === blobDirectory) return updateWall(action);
   const path = join(directory, ".greetings.lock");
   const deadline = Date.now() + 2500;
   while (true) {
@@ -99,6 +102,7 @@ const primaryName = "greetings.json";
 const previousName = "greetings.previous.json";
 
 export async function readGreetings(directory: string): Promise<Greeting[]> {
+  if (directory === blobDirectory) return blobGreetings();
   const path = join(directory, primaryName);
   try {
     return storedGreetings.parse(JSON.parse(await readFile(path, "utf8")));
@@ -115,6 +119,7 @@ export async function readGreetings(directory: string): Promise<Greeting[]> {
 }
 
 export async function ensureGreetings(directory: string) {
+  if (directory === blobDirectory) return;
   const path = join(directory, primaryName);
   try {
     await stat(path);
@@ -137,6 +142,12 @@ export async function saveGreeting(directory: string, greeting: Greeting) {
   const existing = await readGreetings(directory);
   if (existing.length >= limit) throw new StorageUnavailable("The greeting wall is at capacity.");
 
+  if (directory === blobDirectory) {
+    const wall = currentWall();
+    if (!wall) throw new StorageUnavailable("Missing transaction");
+    wall.greetings.unshift(greeting);
+    return;
+  }
   if (existing.length) {
     await atomicWrite(join(directory, previousName), existing);
     const day = Math.floor(Date.now() / 86_400_000);

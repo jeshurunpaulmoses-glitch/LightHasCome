@@ -80,6 +80,7 @@ test("the greeting wall enforces approval and persists on a local production vol
   const first = await send(greeting("J. Paul", "Merry Christmas! May God bless our school with peace and joy. 🎄"));
   assert.equal(first.status, 201);
   const cookie = visitor(first);
+  assert.equal((await send(greeting("J. Paul", "Joy to the world!"), { cookie })).status, 201);
   const rate = await send(greeting("J. Paul", "Merry Christmas once again!"), { cookie });
   assert.equal(rate.status, 429);
   assert(Number(rate.headers.get("retry-after")) > 0);
@@ -105,6 +106,7 @@ test("the greeting wall enforces approval and persists on a local production vol
   for (const [index, response] of simultaneous.entries()) assert.equal(response.status, 201, allowed[index].name);
 
   const blocked = [
+    greeting("Dan", "This is a website"),
     greeting("Admin", "Merry Christmas to everyone!"),
     greeting("Official School Account", "God bless our school."),
     greeting("Mary", "Merry Christmas, f.u.c.k you."),
@@ -134,10 +136,10 @@ test("the greeting wall enforces approval and persists on a local production vol
   const page = await (await fetch(endpoint)).json();
   const rest = await (await fetch(`${endpoint}?before=${page.nextCursor}`)).json();
   assert.equal(page.greetings.length, 6);
-  assert.equal(rest.greetings.length, 1);
+  assert.equal(rest.greetings.length, 2);
   assert.equal(rest.nextCursor, null);
   const all = [...page.greetings, ...rest.greetings];
-  assert.equal(new Set(all.map(item => item.id)).size, 7);
+  assert.equal(new Set(all.map(item => item.id)).size, 8);
   for (const item of all) assert.deepEqual(Object.keys(item).sort(), ["createdAt", "id", "message", "name"]);
   assert.deepEqual(all.map(item => item.createdAt), all.map(item => item.createdAt).sort().reverse());
   assert.equal((await fetch(origin + "/data/greetings.json")).status, 404);

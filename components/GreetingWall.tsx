@@ -18,7 +18,7 @@ const english = {
   loading: "Loading greetings…",
   success: "Your greeting has been shared. Merry Christmas!",
   rejected: "Please keep your greeting respectful, festive and appropriate for everyone.",
-  limited: "You're sharing a lot of Christmas joy! Please try again in a little while.",
+  limited: "You can share again at",
   unavailable: "We couldn't share your greeting right now. Please try again shortly.",
   length: "Enter a name of 2–40 characters and a greeting of 5–250 characters.",
 };
@@ -37,7 +37,7 @@ const tamil = {
   loading: "வாழ்த்துகள் ஏற்றப்படுகின்றன…",
   success: "உங்கள் வாழ்த்து பகிரப்பட்டது. இனிய கிறிஸ்துமஸ் வாழ்த்துகள்!",
   rejected: "அனைவருக்கும் ஏற்ற, மரியாதையான கிறிஸ்துமஸ் வாழ்த்தைப் பகிருங்கள்.",
-  limited: "நீங்கள் நிறைய வாழ்த்துகளைப் பகிர்ந்துள்ளீர்கள்! சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.",
+  limited: "மீண்டும் பகிரக்கூடிய நேரம்",
   unavailable: "உங்கள் வாழ்த்தை இப்போது பகிர முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.",
   length: "2–40 எழுத்துகள் கொண்ட பெயரையும் 5–250 எழுத்துகள் கொண்ட வாழ்த்தையும் உள்ளிடுங்கள்.",
 };
@@ -66,6 +66,7 @@ export default function GreetingWall({ useTamil }: { useTamil: boolean }) {
   const [loadError, setLoadError] = useState(false);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<SubmissionStatus | null>(null);
+  const [retryAt, setRetryAt] = useState<Date | null>(null);
   const submitting = useRef(false);
   const paging = useRef(false);
   const count = characterCount(message.trim());
@@ -121,6 +122,10 @@ export default function GreetingWall({ useTamil }: { useTamil: boolean }) {
       });
 
       if (!response.ok) {
+        if (response.status === 429) {
+          const seconds = Number(response.headers.get("Retry-After")) || 60;
+          setRetryAt(new Date(Date.now() + seconds * 1000));
+        }
         setStatus(response.status === 429 ? "limited" : response.status >= 500 ? "unavailable" : "rejected");
         return;
       }
@@ -160,7 +165,7 @@ export default function GreetingWall({ useTamil }: { useTamil: boolean }) {
             {sending ? labels.submitting : labels.submit}
           </button>
           <div className="community-feedback" role="status">
-            {status && <p key={status} data-success={status === "success"}>{labels[status]}</p>}
+            {status && <p key={status} data-success={status === "success"}>{labels[status]}{status === "limited" && retryAt && " " + retryAt.toLocaleTimeString(useTamil ? "ta-IN" : "en-IN")}</p>}
           </div>
         </form>
         <div className="community-wall" aria-labelledby="community-wall-title" aria-busy={loading}>

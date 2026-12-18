@@ -62,8 +62,18 @@ export async function GET(request: NextRequest) {
     if (cursor && previous < 0) return reply({ error: "invalid" }, 400);
 
     const start = previous + 1;
-    const greetings = records.slice(start, start + greetingLimits.pageSize);
-    const nextCursor = start + greetings.length < records.length ? greetings.at(-1)?.id ?? null : null;
+    // Recheck older submissions against current rules without rewriting private records.
+    const greetings: Greeting[] = [];
+    let nextCursor: string | null = null;
+    for (let i = start; i < records.length; i++) {
+      const record = records[i];
+      if (moderateGreeting(record.name, record.message) !== "approved") continue;
+      if (greetings.length === greetingLimits.pageSize) {
+        nextCursor = greetings.at(-1)!.id;
+        break;
+      }
+      greetings.push(record);
+    }
     return reply({ greetings, nextCursor } satisfies GreetingPage);
   } catch {
     return reply({ error: "unavailable" }, 503);

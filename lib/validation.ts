@@ -22,7 +22,7 @@ const name = z.string().max(180).transform(value => value.normalize("NFC").trim(
   .refine(value => characterCount(value) >= 2 && characterCount(value) <= greetingLimits.name)
   .refine(value => safeVisibleText(value) && safeNameCharacters(value));
 
-const message = z.string().max(1400).transform(value => value.normalize("NFC").trim().replace(/\r\n/g, "\n"))
+const message = z.string().max(greetingLimits.messageUnits).transform(value => value.normalize("NFC").trim().replace(/\r\n/g, "\n"))
   .refine(value => characterCount(value) >= 5 && characterCount(value) <= greetingLimits.message)
   .refine(value => safeVisibleText(value) && value.split("\n").length <= 6);
 

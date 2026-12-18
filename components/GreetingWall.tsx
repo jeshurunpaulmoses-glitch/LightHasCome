@@ -20,7 +20,7 @@ const english = {
   rejected: "Please keep your greeting respectful, festive and appropriate for everyone.",
   limited: "You can share again at",
   unavailable: "We couldn't share your greeting right now. Please try again shortly.",
-  length: "Enter a name of 2–40 characters and a greeting of 5–250 characters.",
+  length: "Enter a name of 2–40 characters and a greeting of 5–1000 characters.",
 };
 
 const tamil = {
@@ -39,7 +39,7 @@ const tamil = {
   rejected: "அனைவருக்கும் ஏற்ற, மரியாதையான கிறிஸ்துமஸ் வாழ்த்தைப் பகிருங்கள்.",
   limited: "மீண்டும் பகிரக்கூடிய நேரம்",
   unavailable: "உங்கள் வாழ்த்தை இப்போது பகிர முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.",
-  length: "2–40 எழுத்துகள் கொண்ட பெயரையும் 5–250 எழுத்துகள் கொண்ட வாழ்த்தையும் உள்ளிடுங்கள்.",
+  length: "2–40 எழுத்துகள் கொண்ட பெயரையும் 5–1000 எழுத்துகள் கொண்ட வாழ்த்தையும் உள்ளிடுங்கள்.",
 };
 
 type SubmissionStatus = "success" | "rejected" | "limited" | "unavailable" | "length";
@@ -154,7 +154,7 @@ export default function GreetingWall({ useTamil }: { useTamil: boolean }) {
             <label htmlFor="community-message">{labels.message}</label>
             <span id="greeting-counter" data-over={count > greetingLimits.message}>{count}/{greetingLimits.message}</span>
           </div>
-          <textarea id="community-message" name="message" value={message} maxLength={1400} rows={4} required
+          <textarea id="community-message" name="message" value={message} maxLength={greetingLimits.messageUnits} rows={4} required
             aria-describedby="greeting-counter" onChange={event => setMessage(event.target.value)} />
           <div hidden aria-hidden="true">
             <input type="text" name="website" autoComplete="off" tabIndex={-1} />

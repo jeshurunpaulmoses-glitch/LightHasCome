@@ -39,10 +39,14 @@ const phone = /(?:^|[^\p{N}])\+?\p{N}(?:[ ()\-./]*\p{N}){6,}(?!\p{N})/u;
 const keyboard = /\b(?:qwerty\w*|asdf\w*|zxcv\w*|test test|lorem ipsum|abcabc|spamspam)\b/i;
 const scripture = /(?:^|\b)(?:[1-3]\s+)?(?:genesis|exodus|psalms?|proverbs|isaiah|matthew|mark|luke|john|acts|romans|corinthians|galatians|ephesians|philippians|colossians|thessalonians|timothy|titus|hebrews|james|peter|revelation)\s+\d{1,3}\s*:\s*\d{1,3}\b|(?:மத்தேயு|மாற்கு|லூக்கா|யோவான்|சங்கீதம்|ஏசாயா|ரோமர்|கொரிந்தியர்)\s+\d{1,3}\s*:\s*\d{1,3}/iu;
 
+// Match whole words, including spaced, repeated and numeric substitutions in either field.
+const graphicOrAbusive = /(?:^| )(?:w+ *t+ *f+|s+ *t+ *f+ *u+|b+ *l+ *o+(?: +o+)? *d+(?: *y+| *i+ *e+ *r+| *i+ *e+ *s+ *t+|shed|lust|bath|stained)?|g+ *o+ *r+ *(?:e+|y+)|இரத்தம்|ரத்தம்|ரத்தக்களரி|raththam|ratham)(?: |$)/u;
+
 function prohibited(text: string, normalized: string, normalizedVariants: string) {
   const canonical = text.normalize("NFKC");
   const emoji = canonical.match(/\p{Extended_Pictographic}/gu) ?? [];
-  return markup.test(canonical) || link.test(canonical) || phone.test(canonical) || keyboard.test(canonical)
+  return graphicOrAbusive.test(normalized) || graphicOrAbusive.test(normalizedVariants)
+    || markup.test(canonical) || link.test(canonical) || phone.test(canonical) || keyboard.test(canonical)
     || /\b(?:dot|at)\s+(?:com|org|net|gmail|yahoo|outlook)\b/i.test(normalized)
     || /[\p{P}\p{S}]{6,}/u.test(canonical) || /([\p{L}\p{N}])\1{5,}/iu.test(canonical)
     || emoji.length > 8 || /[🖕🍆]/u.test(canonical) || /🍑.*(?:💦|😈)|(?:💦|😈).*🍑/u.test(canonical)
@@ -70,7 +74,8 @@ export function moderateGreeting(name: string, message: string): ModerationDecis
     || prohibited(message, normalized, variants) || hasEnglishProfanity(message, verse)) return "rejected";
 
   if ((normalized.match(/\p{L}/gu)?.length ?? 0) < 3 || /^(?:(\p{L}{1,3})\s*)\1{2,}$/u.test(normalized)) return "rejected";
-  if (containsPhrase(normalized, spam.ambiguous) || containsPhrase(variants, spam.ambiguous)) return "uncertain";
+  if (containsPhrase(normalizedName, spam.ambiguous) || containsPhrase(variantsName, spam.ambiguous)
+    || containsPhrase(normalized, spam.ambiguous) || containsPhrase(variants, spam.ambiguous)) return "uncertain";
 
   // An allow signal is required, even when no banned phrase was found.
   const positiveWord = normalized.split(" ").some(word => spam.positive.some(term => {

@@ -9,6 +9,7 @@ export const blobDirectory = "private-blob";
 const key = "wall/state.json";
 const schema = z.strictObject({
   greetings: z.array(greetingRecord).max(2000),
+  removed: z.array(greetingRecord).default([]),
   rates: z.record(z.string(), z.unknown()),
   backupDay: z.number().int(),
 });
@@ -18,7 +19,7 @@ export const currentWall = () => transaction.getStore();
 
 async function snapshot() {
   const result = await get(key, { access: "private", useCache: false });
-  if (!result) return { state: { greetings: [], rates: { attempts: {}, fingerprints: [] }, backupDay: -1 } as State };
+  if (!result) return { state: { greetings: [], removed: [], rates: { attempts: {}, fingerprints: [] }, backupDay: -1 } as State };
   if (result.statusCode !== 200 || !result.blob.etag) throw new Error("Missing wall version");
   // Compressed GET responses can prefix the stored version with W/.
   // Keep the quoted version from this exact read for Blob's conditional PUT.
@@ -55,4 +56,24 @@ export async function updateWall<T>(action: () => Promise<T>): Promise<T> {
     }
   }
   throw new Error("Wall busy");
+}
+
+export async function moderationRows() {
+  const { greetings, removed } = (await snapshot()).state;
+  return { greetings, removed };
+}
+
+export async function moveGreeting(id: string, restore: boolean) {
+  return updateWall(async () => {
+    const state = currentWall()!;
+    const source = restore ? state.removed : state.greetings;
+    const target = restore ? state.greetings : state.removed;
+    const index = source.findIndex(item => item.id === id);
+    if (index < 0) return "Already moved. Refresh the list.";
+    if (restore && target.length >= 2000) return "The wall is full.";
+    const [record] = source.splice(index, 1);
+    target.unshift(record);
+    if (restore) target.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    return restore ? "Restored to the moderation list. Public filters still apply." : "Removed from the public wall.";
+  });
 }

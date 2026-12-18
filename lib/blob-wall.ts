@@ -20,7 +20,10 @@ async function snapshot() {
   const result = await get(key, { access: "private", useCache: false });
   if (!result) return { state: { greetings: [], rates: { attempts: {}, fingerprints: [] }, backupDay: -1 } as State };
   if (result.statusCode !== 200 || !result.blob.etag) throw new Error("Missing wall version");
-  return { state: schema.parse(await new Response(result.stream).json()), etag: result.blob.etag };
+  // Compressed GET responses can prefix the stored version with W/.
+  // Keep the quoted version from this exact read for Blob's conditional PUT.
+  const etag = result.blob.etag.replace(/^W\/(?=")/, "");
+  return { state: schema.parse(await new Response(result.stream).json()), etag };
 }
 
 export async function blobGreetings() {

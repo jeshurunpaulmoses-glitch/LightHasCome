@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Gallery from "./gallery";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { type ContentImage, type ImageKey, type SiteCopy } from "./site-copy";
 import { tamilCopy } from "./tamil-copy";
 import { SchoolLogo } from "./school-logo";
@@ -17,8 +17,14 @@ export default function Microsite({ english, images }: {
   english: SiteCopy;
   images: Record<ImageKey, ContentImage>;
 }) {
-  const [ready, setReady] = useState(false);
-  const finishIntro = useCallback(() => setReady(true), []);
+  const audio = useRef<HTMLAudioElement>(null);
+  const finished = useRef(false);
+  const finishIntro = useCallback(() => {
+    if (finished.current) return;
+    finished.current = true;
+    const player = audio.current;
+    if (player?.paused) void player.play().catch(() => {});
+  }, []);
   const [tamil, setTamil] = useState(false);
   const copy = tamil ? tamilCopy : english;
   useEffect(() => { document.documentElement.lang = tamil ? "ta" : "en"; }, [tamil]);
@@ -42,7 +48,7 @@ export default function Microsite({ english, images }: {
       <OpeningIntro onComplete={finishIntro} copy={copy} />
       <ChristmasSky />
       <a className="skip-link" href="#main-content">{copy.skipContent}</a>
-      <FloatingControls ready={ready} copy={copy} sections={sections} tamil={tamil} toggleLanguage={() => setTamil(value => !value)} />
+      <FloatingControls audio={audio} finished={finished} copy={copy} sections={sections} tamil={tamil} toggleLanguage={() => setTamil(value => !value)} />
 
       <main id="main-content" tabIndex={-1}>
         <section id="home" className="chapter hero" aria-labelledby="hero-heading" tabIndex={-1}>

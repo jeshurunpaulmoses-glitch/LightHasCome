@@ -77,7 +77,7 @@ export default function OpeningIntro({ copy, onComplete }: { copy: SiteCopy; onC
           <div className="opening-light" />
           <div className="opening-star-plate" />
         </div>
-        <button type="button" className="opening-skip" onClick={() => intro.current?.close()}>
+        <button type="button" className="opening-skip" onClick={() => { intro.current?.close(); onComplete(); }}>
           <span id="opening-skip-label">{copy.skipIntro}</span>
         </button>
         <button type="button" className="opening-star-trigger" aria-labelledby="opening-skip-label" onClick={beginTransition} />

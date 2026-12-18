@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import type { SiteCopy } from "./site-copy";
 
 const source = process.env.NEXT_PUBLIC_CHRISTMAS_AUDIO_URL || "/site-music.wav";
@@ -19,14 +19,14 @@ function animateMenuIcon(summary: HTMLElement, peak: string, duration: number) {
   ], { duration, easing: "ease-in-out" });
 }
 
-export function FloatingControls({ ready, copy, sections, tamil, toggleLanguage }: {
-  ready: boolean;
+export function FloatingControls({ audio, finished, copy, sections, tamil, toggleLanguage }: {
+  audio: RefObject<HTMLAudioElement | null>;
+  finished: RefObject<boolean>;
   copy: SiteCopy;
   sections: { id: string; label: string }[];
   tamil: boolean;
   toggleLanguage: () => void;
 }) {
-  const audio = useRef<HTMLAudioElement>(null);
   const explore = useRef<HTMLDetailsElement>(null);
   const settings = useRef<HTMLDetailsElement>(null);
   const pausedByUser = useRef(false);
@@ -34,28 +34,39 @@ export function FloatingControls({ ready, copy, sections, tamil, toggleLanguage 
 
   useEffect(() => {
     const player = audio.current;
-    if (!ready || !player) return;
-    const activationEvents = ["pointerup", "click", "keydown"] as const;
-    function stopRetrying() {
-      for (const event of activationEvents) window.removeEventListener(event, retryOnActivation);
-    }
-    function retryOnActivation(event: Event) {
-      if (!event.isTrusted || pausedByUser.current) return;
-      if (player?.paused) void player.play().catch(() => {});
+    if (!player) return;
+    const events = ["touchend", "pointerup", "click", "keydown"] as const;
+    let primed = false;
+
+    function retry(event: Event) {
+      if (!event.isTrusted || pausedByUser.current || !player?.paused) return;
+      if (event.target instanceof Element && event.target.closest(".opening-skip, [data-music-toggle]")) return;
+      if (!finished.current) {
+        // Let an intro gesture authorize this same element without playing over the intro.
+        if (primed) return;
+        primed = true;
+        void player.play().catch(() => {});
+        player.pause();
+        return;
+      }
+      void player.play().catch(() => {});
     }
 
-    for (const event of activationEvents) window.addEventListener(event, retryOnActivation);
-    player.addEventListener("playing", stopRetrying, { once: true });
-    if (player.paused) {
-      void player.play().catch(() => {});
-    } else if (player.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
-      stopRetrying();
+    function resume() {
+      if (finished.current && !pausedByUser.current && !document.hidden && player?.paused) {
+        void player.play().catch(() => {});
+      }
     }
+
+    for (const event of events) window.addEventListener(event, retry, true);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
     return () => {
-      stopRetrying();
-      player.removeEventListener("playing", stopRetrying);
+      for (const event of events) window.removeEventListener(event, retry, true);
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("pageshow", resume);
     };
-  }, [ready]);
+  }, [audio, finished]);
 
   function toggleMusic() {
     const player = audio.current;
@@ -74,7 +85,7 @@ export function FloatingControls({ ready, copy, sections, tamil, toggleLanguage 
         menu.querySelector("summary")?.focus();
       }
     }}>
-      <audio ref={audio} src={source} loop preload="auto"
+      <audio ref={audio} src={source} playsInline loop preload="auto"
         onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <nav aria-label={copy.navigation}>
         <details ref={explore} name="christmas-tools" className="chapter-menu floating-menu">
@@ -96,7 +107,7 @@ export function FloatingControls({ ready, copy, sections, tamil, toggleLanguage 
         </summary>
         <ul className="section-nav settings-list">
           <li><label className="winter-control"><input type="checkbox" id="pause-christmas-motion" />{copy.pauseEffects}</label></li>
-          <li><button className="winter-control" type="button" onClick={toggleMusic}>
+          <li><button className="winter-control" type="button" data-music-toggle onClick={toggleMusic}>
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d={playing ? "M3 2h4v12H3zm6 0h4v12H9z" : "M4 2v12l10-6z"} /></svg>
             {playing ? copy.musicMute : copy.musicPlay}</button></li>
           <li><button className="winter-control" type="button" onClick={toggleLanguage}>{tamil ? "Translate page – English" : "Translate page – Tamil"}</button></li>
